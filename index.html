@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elt Table — STAY WITH US</title>
+  <title>Elt Club — STAY WITH US</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,28 +13,28 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: #050608;
+      background: #07080a;
       color: #f5f5f7;
       min-height: 100vh;
-      padding: 14px;
+      padding: 16px;
     }
 
     .wrap {
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
-    .top-bar {
+    .hero {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: #0e1117;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 12px 18px;
-      margin-bottom: 12px;
+      gap: 14px;
+      background: #10131a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 14px;
     }
 
     .brand {
@@ -43,58 +43,95 @@
       gap: 12px;
     }
 
-    .logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
+    .badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
       border: 1px solid #d4af37;
-      background: #161a24;
+      background: #181c26;
       display: grid;
       place-items: center;
       font-family: Georgia, serif;
+      font-size: 1.3rem;
       font-weight: 700;
-      font-size: 1.2rem;
     }
 
     .title {
       font-family: Georgia, serif;
-      font-size: 1.35rem;
+      font-size: 1.5rem;
       font-weight: 700;
     }
 
     .sub {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       letter-spacing: 2px;
       color: #d4af37;
     }
 
-    .controls {
+    .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #141822;
+      color: #f5f5f7;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: #d4af37;
+      color: #07080a;
+      border-color: #d4af37;
+    }
+
+    .card {
+      background: #10131a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .pill {
       padding: 6px 12px;
       border-radius: 999px;
-      background: #161b26;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 0.82rem;
+      background: #171c26;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.84rem;
     }
 
     .pill.gold {
       color: #d4af37;
-      border-color: rgba(212, 175, 55, 0.4);
+      border-color: rgba(212, 175, 55, 0.45);
     }
 
     .btn {
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #181d29;
+      background: #191e29;
       color: #fff;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -104,397 +141,275 @@
       color: #07080a;
     }
 
-    .table-stage {
-      background: #0e1117;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    canvas {
-      width: 100%;
-      height: 460px;
-      display: block;
-      border-radius: 12px;
-      background: #040507;
-      border: 1px solid rgba(212, 175, 55, 0.2);
-    }
-
-    .my-area {
-      background: #0e1117;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 14px 16px;
-    }
-
-    .my-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 0.86rem;
-    }
-
-    .hand {
+    .cards-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      min-height: 118px;
+      margin: 10px 0 16px;
+      min-height: 104px;
     }
 
-    .card-btn {
-      width: 78px;
-      height: 112px;
-      border-radius: 11px;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+    .playing-card {
+      width: 72px;
+      height: 102px;
+      border-radius: 10px;
+      background: #f5f5f7;
+      color: #0b0d12;
+      border: 2px solid #d4af37;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
       font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
-    .card-btn:hover {
-      transform: translateY(-6px);
-      border-color: #d4af37;
+    .q-box {
+      padding: 16px;
+      border-radius: 12px;
+      background: #151923;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
     }
 
-    .c-red { background: #6b1616; color: #fee2e2; }
-    .c-blue { background: #172e6e; color: #dbeafe; }
-    .c-green { background: #124526; color: #dcfce7; }
-    .c-yellow { background: #63370e; color: #fef9c3; }
-    .c-wild { background: #1b202c; color: #d4af37; border-color: #d4af37; }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .log {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="top-bar">
+    <header class="hero">
       <div class="brand">
-        <div class="logo">Elt</div>
+        <div class="badge">Elt</div>
         <div>
-          <div class="title">Elt Table</div>
+          <div class="title">Elt Club</div>
           <div class="sub">STAY WITH US</div>
         </div>
       </div>
-
-      <div class="controls">
-        <span id="turnPill" class="pill gold">الدور: أنت</span>
-        <span id="colorPill" class="pill">اللون: أحمر</span>
-        <button id="drawBtn" class="btn" type="button">سحب من الطاولة</button>
-        <button id="newBtn" class="btn light" type="button">طاولة جديدة</button>
-      </div>
     </header>
 
-    <section class="table-stage">
-      <canvas id="tableCanvas" width="1120" height="460"></canvas>
+    <nav class="tabs">
+      <button class="tab active" data-tab="bj" type="button">1. Elt 21 (بلاك جاك)</button>
+      <button class="tab" data-tab="trivia" type="button">2. Elt Trivia (أسئلة سريعة)</button>
+    </nav>
+
+    <!-- BLACKJACK -->
+    <section id="tab-bj" class="card">
+      <div class="bar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span id="bjPoints" class="pill gold">رصيدك: 100</span>
+          <span id="bjPlayerSum" class="pill">مجموعك: 0</span>
+          <span id="bjDealerSum" class="pill">الموزع: ?</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="hitBtn" class="btn light" type="button">اسحب كرت (Hit)</button>
+          <button id="standBtn" class="btn" type="button">توقف (Stand)</button>
+          <button id="dealBtn" class="btn" type="button">جولة جديدة</button>
+        </div>
+      </div>
+
+      <div style="font-size:0.84rem;color:#9ca3af;">أوراق الموزع:</div>
+      <div id="dealerCards" class="cards-row"></div>
+
+      <div style="font-size:0.84rem;color:#9ca3af;">أوراقك:</div>
+      <div id="playerCards" class="cards-row"></div>
+
+      <div id="bjLog" class="log">حاول الوصول لـ 21 أو أقرب رقم لها بدون تجاوز 21.</div>
     </section>
 
-    <section class="my-area">
-      <div class="my-header">
-        <span id="statusMsg" style="color:#d1d5db;">اختر ورقة تطابق اللون أو الرقم، أو اضغط "سحب من الطاولة".</span>
-        <span id="myCount" class="pill">أوراقك: 0</span>
+    <!-- TRIVIA -->
+    <section id="tab-trivia" class="card hidden">
+      <div class="bar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span id="trScore" class="pill gold">نقاط الأسئلة: 0</span>
+          <span id="trIndex" class="pill">السؤال: 1 / 5</span>
+        </div>
+        <button id="trNextBtn" class="btn light" type="button">السؤال التالي</button>
       </div>
-      <div id="myHand" class="hand"></div>
+
+      <div id="qText" class="q-box"></div>
+      <div id="qOpts" class="opts"></div>
+      <div id="trLog" class="log">اختر الإجابة الصحيحة.</div>
     </section>
   </div>
 
   <script>
     (function () {
-      const canvas = document.getElementById("tableCanvas");
-      const ctx = canvas.getContext("2d");
+      const tabs = document.querySelectorAll(".tab");
+      const bjSec = document.getElementById("tab-bj");
+      const trSec = document.getElementById("tab-trivia");
 
-      const turnPill = document.getElementById("turnPill");
-      const colorPill = document.getElementById("colorPill");
-      const statusMsg = document.getElementById("statusMsg");
-      const myCount = document.getElementById("myCount");
-      const myHandEl = document.getElementById("myHand");
-      const drawBtn = document.getElementById("drawBtn");
-      const newBtn = document.getElementById("newBtn");
-
-      const COLORS = ["red", "blue", "green", "yellow"];
-      const COLOR_HEX = { red: "#991b1b", blue: "#1e40af", green: "#166534", yellow: "#854d0e", wild: "#1f2937" };
-      const COLOR_AR = { red: "أحمر", blue: "أزرق", green: "أخضر", yellow: "أصفر" };
-      const VALS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "+2", "SKIP"];
-
-      // Seats: 0 = You (bottom), 1 = Left, 2 = Top (Front), 3 = Right
-      const SEATS = [
-        { name: "أنت", x: 560, y: 405, role: "you" },
-        { name: "لاعب يسار", x: 185, y: 235, role: "bot" },
-        { name: "لاعب أمامك", x: 560, y: 92, role: "bot" },
-        { name: "لاعب يمين", x: 935, y: 235, role: "bot" }
-      ];
-
-      let deck = [];
-      let hands = [[], [], [], []];
-      let topCard = { color: "red", value: "5", wild: false };
-      let activeColor = "red";
-      let currentSeat = 0;
-      let gameOver = false;
-
-      // Animated drawn card on table
-      let drawAnim = null; // { fromX, fromY, toX, toY, t }
-
-      function makeDeck() {
-        const arr = [];
-        for (const c of COLORS) {
-          for (const v of VALS) {
-            arr.push({ color: c, value: v, wild: false });
-            arr.push({ color: c, value: v, wild: false });
-          }
-        }
-        for (let i = 0; i < 4; i++) arr.push({ color: "wild", value: "WILD", wild: true });
-        for (let i = arr.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        return arr;
-      }
-
-      function drawCard() {
-        if (!deck.length) deck = makeDeck();
-        return deck.pop();
-      }
-
-      function canPlay(card) {
-        if (card.wild) return true;
-        return card.color === activeColor || card.value === topCard.value;
-      }
-
-      function triggerDrawAnim(targetSeatIdx) {
-        const target = SEATS[targetSeatIdx];
-        drawAnim = {
-          fromX: 505,
-          fromY: 235,
-          toX: target.x,
-          toY: target.y,
-          t: 0
-        };
-      }
-
-      function nextSeat() {
-        currentSeat = (currentSeat + 1) % 4;
-      }
-
-      function checkWin(seatIdx) {
-        if (hands[seatIdx].length === 0) {
-          gameOver = true;
-          statusMsg.textContent = seatIdx === 0 ? "مبروك! أنهيت أوراقك وفزت على الطاولة." : `${SEATS[seatIdx].name} أنهى أوراقه أولاً!`;
-          renderUI();
-          return true;
-        }
-        return false;
-      }
-
-      function playCard(seatIdx, cardIdx) {
-        if (gameOver || seatIdx !== currentSeat) return;
-        const card = hands[seatIdx][cardIdx];
-        if (!card || !canPlay(card)) return;
-
-        hands[seatIdx].splice(cardIdx, 1);
-        topCard = card;
-        activeColor = card.wild ? COLORS[Math.floor(Math.random() * COLORS.length)] : card.color;
-
-        let skipExtra = false;
-        if (card.value === "+2") {
-          const victim = (seatIdx + 1) % 4;
-          hands[victim].push(drawCard(), drawCard());
-          skipExtra = true;
-          statusMsg.textContent = `${SEATS[seatIdx].name} رمى +2 على ${SEATS[victim].name}!`;
-        } else if (card.value === "SKIP") {
-          skipExtra = true;
-          statusMsg.textContent = `${SEATS[seatIdx].name} رمى SKIP وتخطى الدور!`;
-        } else {
-          statusMsg.textContent = `${SEATS[seatIdx].name} لعب (${card.value}) بلون ${COLOR_AR[activeColor]}`;
-        }
-
-        if (checkWin(seatIdx)) return;
-
-        nextSeat();
-        if (skipExtra) nextSeat();
-
-        renderUI();
-        scheduleBotIfNeeded();
-      }
-
-      function drawForSeat(seatIdx) {
-        if (gameOver || seatIdx !== currentSeat) return;
-        hands[seatIdx].push(drawCard());
-        triggerDrawAnim(seatIdx);
-        statusMsg.textContent = `${SEATS[seatIdx].name} سحب ورقة من الطاولة.`;
-        nextSeat();
-        renderUI();
-        scheduleBotIfNeeded();
-      }
-
-      function scheduleBotIfNeeded() {
-        if (gameOver || currentSeat === 0) return;
-        const botIdx = currentSeat;
-        setTimeout(() => {
-          if (gameOver || currentSeat !== botIdx) return;
-          const playableIdx = hands[botIdx].findIndex(canPlay);
-          if (playableIdx !== -1) {
-            playCard(botIdx, playableIdx);
-          } else {
-            drawForSeat(botIdx);
-          }
-        }, 750);
-      }
-
-      function renderUI() {
-        turnPill.textContent = "الدور: " + (gameOver ? "انتهت" : SEATS[currentSeat].name);
-        colorPill.textContent = "اللون: " + COLOR_AR[activeColor];
-        myCount.textContent = "أوراقك: " + hands[0].length;
-
-        myHandEl.innerHTML = "";
-        hands[0].forEach((c, i) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "card-btn c-" + c.color;
-          b.innerHTML = `<span>${c.value}</span><small style="font-size:0.68rem;">${c.wild ? "جوكر" : COLOR_AR[c.color]}</small>`;
-          b.addEventListener("click", () => {
-            if (currentSeat === 0 && !gameOver) {
-              if (!canPlay(c)) {
-                statusMsg.textContent = `لا يمكنك لعب هذه الورقة؛ المطلوب لون ${COLOR_AR[activeColor]} أو رقم/رمز ${topCard.value}.`;
-                return;
-              }
-              playCard(0, i);
-            }
-          });
-          myHandEl.appendChild(b);
+      tabs.forEach(t => {
+        t.addEventListener("click", () => {
+          const target = t.getAttribute("data-tab");
+          tabs.forEach(b => b.classList.toggle("active", b === t));
+          bjSec.classList.toggle("hidden", target !== "bj");
+          trSec.classList.toggle("hidden", target !== "trivia");
         });
-      }
-
-      function drawHandFan(cx, cy, count, angleBase) {
-        const show = Math.min(count, 9);
-        for (let i = 0; i < show; i++) {
-          const offset = i - (show - 1) / 2;
-          ctx.save();
-          ctx.translate(cx + offset * 14, cy);
-          ctx.rotate(angleBase + offset * 0.08);
-          ctx.fillStyle = "#1d2433";
-          ctx.strokeStyle = "#d4af37";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.roundRect(-16, -24, 32, 48, 5);
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
-        }
-      }
-
-      function drawScene() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // Ambient dark room glow
-        const bgGrad = ctx.createRadialGradient(560, 235, 60, 560, 235, 540);
-        bgGrad.addColorStop(0, "#191c24");
-        bgGrad.addColorStop(1, "#050608");
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Table surface
-        ctx.save();
-        ctx.fillStyle = "#11151d";
-        ctx.strokeStyle = "rgba(212, 175, 55, 0.35)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.ellipse(560, 235, 340, 145, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-
-        // Center draw pile
-        ctx.fillStyle = "#1b2130";
-        ctx.strokeStyle = "rgba(255,255,255,0.28)";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.roundRect(475, 198, 56, 78, 8);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "#d4af37";
-        ctx.font = "bold 12px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("سحب", 503, 242);
-
-        // Center discard top card
-        ctx.fillStyle = COLOR_HEX[topCard.wild ? activeColor : topCard.color] || "#7f1d1d";
-        ctx.strokeStyle = "#f5f5f7";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(565, 198, 56, 78, 8);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 20px sans-serif";
-        ctx.fillText(topCard.value, 593, 244);
-
-        // 3 opponents' hands in hand + labels
-        drawHandFan(185, 200, hands[1].length, 0.35);
-        drawHandFan(560, 62, hands[2].length, Math.PI);
-        drawHandFan(935, 200, hands[3].length, -0.35);
-
-        const labelCoords = [
-          { x: 560, y: 444, text: `أنت (${hands[0].length})` },
-          { x: 185, y: 266, text: `${SEATS[1].name} (${hands[1].length})` },
-          { x: 560, y: 112, text: `${SEATS[2].name} (${hands[2].length})` },
-          { x: 935, y: 266, text: `${SEATS[3].name} (${hands[3].length})` }
-        ];
-
-        labelCoords.forEach((lb, idx) => {
-          ctx.fillStyle = currentSeat === idx && !gameOver ? "#d4af37" : "#d1d5db";
-          ctx.font = "bold 14px sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(lb.text, lb.x, lb.y);
-        });
-
-        // Animated card being drawn
-        if (drawAnim) {
-          drawAnim.t += 0.08;
-          const p = Math.min(1, drawAnim.t);
-          const ax = drawAnim.fromX + (drawAnim.toX - drawAnim.fromX) * p;
-          const ay = drawAnim.fromY + (drawAnim.toY - drawAnim.fromY) * p;
-          ctx.fillStyle = "#d4af37";
-          ctx.beginPath();
-          ctx.roundRect(ax - 16, ay - 22, 32, 44, 6);
-          ctx.fill();
-          if (p >= 1) drawAnim = null;
-        }
-
-        requestAnimationFrame(drawScene);
-      }
-
-      function startTable() {
-        deck = makeDeck();
-        hands = [
-          Array.from({ length: 7 }, drawCard),
-          Array.from({ length: 7 }, drawCard),
-          Array.from({ length: 7 }, drawCard),
-          Array.from({ length: 7 }, drawCard)
-        ];
-        do {
-          topCard = drawCard();
-        } while (topCard.wild);
-        activeColor = topCard.color;
-        currentSeat = 0;
-        gameOver = false;
-        statusMsg.textContent = "بدأت الجلسة على طاولة Elt — دورك الآن.";
-        renderUI();
-      }
-
-      drawBtn.addEventListener("click", () => {
-        if (currentSeat === 0 && !gameOver) drawForSeat(0);
       });
 
-      newBtn.addEventListener("click", startTable);
+      // BLACKJACK
+      const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+      let points = 100;
+      let pCards = [];
+      let dCards = [];
+      let roundOver = false;
 
-      startTable();
-      requestAnimationFrame(drawScene);
+      const bjPointsEl = document.getElementById("bjPoints");
+      const bjPlayerSumEl = document.getElementById("bjPlayerSum");
+      const bjDealerSumEl = document.getElementById("bjDealerSum");
+      const dealerCardsEl = document.getElementById("dealerCards");
+      const playerCardsEl = document.getElementById("playerCards");
+      const bjLogEl = document.getElementById("bjLog");
+      const hitBtn = document.getElementById("hitBtn");
+      const standBtn = document.getElementById("standBtn");
+      const dealBtn = document.getElementById("dealBtn");
+
+      function randCard() {
+        return RANKS[Math.floor(Math.random() * RANKS.length)];
+      }
+
+      function handValue(arr) {
+        let sum = 0;
+        let aces = 0;
+        for (const r of arr) {
+          if (r === "A") { sum += 11; aces++; }
+          else if (["K", "Q", "J"].includes(r)) sum += 10;
+          else sum += Number(r);
+        }
+        while (sum > 21 && aces > 0) {
+          sum -= 10;
+          aces--;
+        }
+        return sum;
+      }
+
+      function renderBj(revealDealer) {
+        bjPointsEl.textContent = "رصيدك: " + points;
+        const pSum = handValue(pCards);
+        const dSum = handValue(dCards);
+        bjPlayerSumEl.textContent = "مجموعك: " + pSum;
+        bjDealerSumEl.textContent = "الموزع: " + (revealDealer ? dSum : "?");
+
+        playerCardsEl.innerHTML = pCards.map(r => `<div class="playing-card">${r}</div>`).join("");
+        dealerCardsEl.innerHTML = dCards.map((r, idx) => {
+          const face = (!revealDealer && idx === 1) ? "🂠" : r;
+          return `<div class="playing-card">${face}</div>`;
+        }).join("");
+      }
+
+      function startDeal() {
+        if (points <= 0) points = 100;
+        pCards = [randCard(), randCard()];
+        dCards = [randCard(), randCard()];
+        roundOver = false;
+        bjLogEl.textContent = "دورك: اسحب كرتاً أو توقف.";
+        renderBj(false);
+      }
+
+      function finishStand() {
+        if (roundOver) return;
+        roundOver = true;
+        while (handValue(dCards) < 17) {
+          dCards.push(randCard());
+        }
+        const pSum = handValue(pCards);
+        const dSum = handValue(dCards);
+        renderBj(true);
+
+        if (dSum > 21 || pSum > dSum) {
+          points += 20;
+          bjLogEl.textContent = `فزت! (${pSum} ضد ${dSum}) +20 نقطة.`;
+        } else if (pSum < dSum) {
+          points = Math.max(0, points - 20);
+          bjLogEl.textContent = `خسرت الجولة (${pSum} ضد ${dSum}) -20 نقطة.`;
+        } else {
+          bjLogEl.textContent = `تعادل (${pSum} ضد ${dSum}).`;
+        }
+        bjPointsEl.textContent = "رصيدك: " + points;
+      }
+
+      hitBtn.addEventListener("click", () => {
+        if (roundOver) return;
+        pCards.push(randCard());
+        const pSum = handValue(pCards);
+        renderBj(false);
+        if (pSum > 21) {
+          roundOver = true;
+          points = Math.max(0, points - 20);
+          renderBj(true);
+          bjLogEl.textContent = `تجاوزت 21 (${pSum})! خسرت الجولة.`;
+        }
+      });
+
+      standBtn.addEventListener("click", finishStand);
+      dealBtn.addEventListener("click", startDeal);
+      startDeal();
+
+      // TRIVIA
+      const QUESTIONS = [
+        { q: "ما هو أسرع كوكب في المجموعة الشمسية دوراناً حول الشمس؟", opts: ["عطارد", "الزهرة", "المريخ"], ans: 0 },
+        { q: "كم عدد مربعات رقعة الشطرنج القياسية؟", opts: ["48 مربعاً", "64 مربعاً", "80 مربعاً"], ans: 1 },
+        { q: "أي عنصر كيميائي رمزه (O)؟", opts: ["الذهب", "الأكسجين", "الفضة"], ans: 1 },
+        { q: "ما عاصمة المملكة المتحدة؟", opts: ["مانشستر", "لندن", "إدنبرة"], ans: 1 },
+        { q: "كم يساوي ناتج 12 × 8؟", opts: ["86", "96", "104"], ans: 1 }
+      ];
+
+      let qIdx = 0;
+      let trScore = 0;
+      let answered = false;
+
+      const trScoreEl = document.getElementById("trScore");
+      const trIndexEl = document.getElementById("trIndex");
+      const qTextEl = document.getElementById("qText");
+      const qOptsEl = document.getElementById("qOpts");
+      const trLogEl = document.getElementById("trLog");
+      const trNextBtn = document.getElementById("trNextBtn");
+
+      function renderQuestion() {
+        answered = false;
+        const item = QUESTIONS[qIdx];
+        trIndexEl.textContent = `السؤال: ${qIdx + 1} / ${QUESTIONS.length}`;
+        trScoreEl.textContent = "نقاط الأسئلة: " + trScore;
+        qTextEl.textContent = item.q;
+        qOptsEl.innerHTML = "";
+        trLogEl.textContent = "اختر إجابة واحدة.";
+
+        item.opts.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => {
+            if (answered) return;
+            answered = true;
+            if (i === item.ans) {
+              trScore += 10;
+              trScoreEl.textContent = "نقاط الأسئلة: " + trScore;
+              trLogEl.textContent = "إجابة صحيحة! +10 نقاط.";
+            } else {
+              trLogEl.textContent = "إجابة خاطئة؛ الصح هو: " + item.opts[item.ans];
+            }
+          });
+          qOptsEl.appendChild(btn);
+        });
+      }
+
+      trNextBtn.addEventListener("click", () => {
+        qIdx = (qIdx + 1) % QUESTIONS.length;
+        renderQuestion();
+      });
+
+      renderQuestion();
     })();
   </script>
 </body>
