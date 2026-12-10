@@ -91,7 +91,7 @@
 
     .input {
       flex: 1;
-      min-width: 220px;
+      min-width: 240px;
       padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -168,15 +168,14 @@
       display: block;
     }
 
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+    .status-line {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #d4af37;
     }
 
     .hint {
-      margin-top: 10px;
+      margin-top: 6px;
       font-size: 0.8rem;
       color: #9ca3af;
       line-height: 1.5;
@@ -200,7 +199,7 @@
 
     <section class="card">
       <div class="bar">
-        <input id="ytInput" class="input" type="text" placeholder="الصق رابط يوتيوب أو ID المقطع هنا..." />
+        <input id="ytInput" class="input" type="text" placeholder="الصق أي رابط يوتيوب (watch, youtu.be, shorts, live) أو ID المقطع..." />
         <button id="loadBtn" class="btn gold" type="button">تشغيل المقطع</button>
         <button id="expandBtn" class="btn" type="button">توسيع الشاشة</button>
         <a id="externalLink" class="btn" href="https://www.youtube.com/watch?v=btgsx2rbRXY" target="_blank" rel="noopener noreferrer">فتح على YouTube</a>
@@ -216,15 +215,9 @@
         ></iframe>
       </div>
 
-      <div class="presets">
-        <button class="btn" data-vid="btgsx2rbRXY" type="button">الكرفان — الحلقة الرئيسية</button>
-        <button class="btn" data-vid="b9Pcm-QPU6g" type="button">الكرفان — القصيم</button>
-        <button class="btn" data-vid="smYdqkL7XKw" type="button">الكرفان — حائل</button>
-        <button class="btn" data-vid="AyR17d8rQVA" type="button">الكرفان — حلقة 10 ديسمبر</button>
-      </div>
-
+      <div id="statusLine" class="status-line">المقطع الحالي: btgsx2rbRXY</div>
       <p class="hint">
-        زر <strong>توسيع الشاشة</strong> يكبّر المشغّل لملء مساحة النشاط بالكامل داخل الصفحة لأن زر ملء الشاشة الأصلي في يوتيوب غالباً يُقيّد داخل إطارات Discord Activity.
+        إذا رفض مقطع معين التشغيل داخل الإطار رغم صحة الرابط، فغالباً السبب تعطيل التضمين على هذا المقطع أو قيود داخل ديسكورد؛ استخدم زر <strong>فتح على YouTube</strong> لفتحه مباشرة.
       </p>
     </section>
   </div>
@@ -238,7 +231,7 @@
       const frameBox = document.getElementById("frameBox");
       const ytFrame = document.getElementById("ytFrame");
       const externalLink = document.getElementById("externalLink");
-      const presetBtns = document.querySelectorAll("[data-vid]");
+      const statusLine = document.getElementById("statusLine");
 
       function setExpanded(flag) {
         frameBox.classList.toggle("expanded", flag);
@@ -252,34 +245,24 @@
         const s = String(raw || "").trim();
         if (!s) return null;
         if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
-        const m1 = s.match(/(?:v=|\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-        return m1 ? m1[1] : null;
+        const match = s.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/|\/live\/)([a-zA-Z0-9_-]{11})/);
+        return match ? match[1] : null;
       }
 
-      function playVideo(vid) {
-        if (!vid) return;
-        ytFrame.src = `https://www.youtube.com/embed/${vid}?rel=0`;
-        externalLink.href = `https://www.youtube.com/watch?v=${vid}`;
-      }
-
-      loadBtn.addEventListener("click", () => {
+      function handleLoad() {
         const id = extractId(ytInput.value);
-        if (id) playVideo(id);
-      });
-
-      ytInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          const id = extractId(ytInput.value);
-          if (id) playVideo(id);
+        if (!id) {
+          statusLine.textContent = "تأكد من لصق رابط يوتيوب صحيح أو ID مكوّن من 11 حرفاً.";
+          return;
         }
-      });
+        ytFrame.src = `https://www.youtube.com/embed/${id}?rel=0`;
+        externalLink.href = `https://www.youtube.com/watch?v=${id}`;
+        statusLine.textContent = `جاري تحميل المقطع: ${id}`;
+      }
 
-      presetBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const vid = btn.getAttribute("data-vid");
-          ytInput.value = `https://www.youtube.com/watch?v=${vid}`;
-          playVideo(vid);
-        });
+      loadBtn.addEventListener("click", handleLoad);
+      ytInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleLoad();
       });
     })();
   </script>
