@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elt Table Games — STAY WITH US</title>
+  <title>Elt Table — STAY WITH US</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,28 +13,28 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: #07080a;
+      background: #050608;
       color: #f5f5f7;
       min-height: 100vh;
-      padding: 16px;
+      padding: 14px;
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
     }
 
-    .hero {
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      background: #10131a;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 14px 20px;
-      margin-bottom: 14px;
+      gap: 12px;
+      background: #0e1117;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 12px;
     }
 
     .brand {
@@ -43,101 +43,58 @@
       gap: 12px;
     }
 
-    .badge {
-      width: 54px;
-      height: 54px;
-      border-radius: 12px;
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
       border: 1px solid #d4af37;
-      background: #181c26;
+      background: #161a24;
       display: grid;
       place-items: center;
       font-family: Georgia, serif;
-      font-size: 1.3rem;
       font-weight: 700;
+      font-size: 1.2rem;
     }
 
     .title {
       font-family: Georgia, serif;
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: 700;
     }
 
     .sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       letter-spacing: 2px;
       color: #d4af37;
     }
 
-    .quote {
-      font-size: 0.78rem;
-      color: #9ca3af;
-      margin-top: 2px;
-    }
-
-    .tabs {
+    .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tab {
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: #141822;
-      color: #f5f5f7;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab.active {
-      background: #d4af37;
-      color: #07080a;
-      border-color: #d4af37;
-    }
-
-    .card {
-      background: #10131a;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
     }
 
     .pill {
       padding: 6px 12px;
       border-radius: 999px;
-      background: #171c26;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 0.84rem;
+      background: #161b26;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.82rem;
     }
 
     .pill.gold {
       color: #d4af37;
-      border-color: rgba(212, 175, 55, 0.45);
+      border-color: rgba(212, 175, 55, 0.4);
     }
 
     .btn {
-      padding: 9px 14px;
+      padding: 8px 14px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #191e29;
+      background: #181d29;
       color: #fff;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -147,232 +104,160 @@
       color: #07080a;
     }
 
-    .uno-table {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      padding: 18px;
-      border-radius: 14px;
-      background: #0b0e14;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: 16px;
+    .table-stage {
+      background: #0e1117;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
 
-    .pile-card {
-      width: 92px;
-      height: 132px;
+    canvas {
+      width: 100%;
+      height: 460px;
+      display: block;
       border-radius: 12px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 8px;
-      font-size: 1.25rem;
-      font-weight: 800;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      user-select: none;
+      background: #040507;
+      border: 1px solid rgba(212, 175, 55, 0.2);
     }
 
-    .c-red { background: #7f1d1d; color: #fecaca; }
-    .c-blue { background: #1e3a8a; color: #bfdbfe; }
-    .c-green { background: #14532d; color: #bbf7d0; }
-    .c-yellow { background: #713f12; color: #fef08a; }
-    .c-wild { background: #1f2937; color: #d4af37; border-color: #d4af37; }
+    .my-area {
+      background: #0e1117;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .my-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+    }
 
     .hand {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 10px;
+      min-height: 118px;
     }
 
-    .uno-play {
-      width: 84px;
-      height: 120px;
-      border-radius: 12px;
+    .card-btn {
+      width: 78px;
+      height: 112px;
+      border-radius: 11px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       font-weight: 800;
       cursor: pointer;
-      border: 2px solid rgba(255, 255, 255, 0.22);
-      transition: transform 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
-    .uno-play:hover {
-      transform: translateY(-4px);
+    .card-btn:hover {
+      transform: translateY(-6px);
       border-color: #d4af37;
     }
 
-    .track {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 8px;
-      margin: 16px 0;
-    }
-
-    .cell {
-      aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      background: #151923;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px;
-      text-align: center;
-    }
-
-    .cell.home {
-      border-color: #d4af37;
-      background: rgba(212, 175, 55, 0.12);
-      color: #d4af37;
-    }
-
-    .tokens {
-      margin-top: 4px;
-      font-size: 0.9rem;
-    }
-
-    .log {
-      margin-top: 12px;
-      font-size: 0.85rem;
-      color: #9ca3af;
-    }
-
-    @media (max-width: 680px) {
-      .track {
-        grid-template-columns: repeat(5, 1fr);
-      }
-    }
+    .c-red { background: #6b1616; color: #fee2e2; }
+    .c-blue { background: #172e6e; color: #dbeafe; }
+    .c-green { background: #124526; color: #dcfce7; }
+    .c-yellow { background: #63370e; color: #fef9c3; }
+    .c-wild { background: #1b202c; color: #d4af37; border-color: #d4af37; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="hero">
+    <header class="top-bar">
       <div class="brand">
-        <div class="badge">Elt</div>
+        <div class="logo">Elt</div>
         <div>
-          <div class="title">Elt Table Club</div>
+          <div class="title">Elt Table</div>
           <div class="sub">STAY WITH US</div>
-          <div class="quote">Cold water feels warm when your hands are freezing.</div>
         </div>
+      </div>
+
+      <div class="controls">
+        <span id="turnPill" class="pill gold">الدور: أنت</span>
+        <span id="colorPill" class="pill">اللون: أحمر</span>
+        <button id="drawBtn" class="btn" type="button">سحب من الطاولة</button>
+        <button id="newBtn" class="btn light" type="button">طاولة جديدة</button>
       </div>
     </header>
 
-    <nav class="tabs">
-      <button class="tab active" data-tab="uno" type="button">1. Elt Uno (أونو)</button>
-      <button class="tab" data-tab="jackaroo" type="button">2. Elt Jackaroo (جاكارو)</button>
-    </nav>
-
-    <!-- UNO -->
-    <section id="tab-uno" class="card">
-      <div class="bar">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <span id="unoTurn" class="pill gold">الدور: أنت</span>
-          <span id="unoColor" class="pill">اللون الحالي: أحمر</span>
-          <span id="unoBotCount" class="pill">أوراق البوت: 7</span>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="unoDrawBtn" class="btn" type="button">سحب ورقة</button>
-          <button id="unoNewBtn" class="btn light" type="button">جولة جديدة</button>
-        </div>
-      </div>
-
-      <div class="uno-table">
-        <div>
-          <div style="font-size:0.8rem;color:#9ca3af;margin-bottom:6px;text-align:center;">الورقة الحالية</div>
-          <div id="topCard" class="pile-card c-red">5</div>
-        </div>
-      </div>
-
-      <div style="font-size:0.88rem;font-weight:700;margin-bottom:6px;">أوراقك:</div>
-      <div id="playerHand" class="hand"></div>
-      <div id="unoLog" class="log">اختر ورقة مطابقة للون أو الرقم، أو اسحب ورقة.</div>
+    <section class="table-stage">
+      <canvas id="tableCanvas" width="1120" height="460"></canvas>
     </section>
 
-    <!-- JACKAROO -->
-    <section id="tab-jackaroo" class="card hidden">
-      <div class="bar">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <span id="jkTurn" class="pill gold">الدور: أنت (♔)</span>
-          <span id="jkCardPill" class="pill">آخر كرت: —</span>
-          <span id="jkPosPill" class="pill">موقعك: 0/19 | البوت: 0/19</span>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="jkPlayBtn" class="btn light" type="button">سحب ولعب كرت</button>
-          <button id="jkResetBtn" class="btn" type="button">إعادة اللوحة</button>
-        </div>
+    <section class="my-area">
+      <div class="my-header">
+        <span id="statusMsg" style="color:#d1d5db;">اختر ورقة تطابق اللون أو الرقم، أو اضغط "سحب من الطاولة".</span>
+        <span id="myCount" class="pill">أوراقك: 0</span>
       </div>
-
-      <div id="jkTrack" class="track"></div>
-      <div id="jkLog" class="log">اسحب كرتاً للتحرك على المسار نحو خانة النهاية (19). إذا هبطت على خانة المنافس ترجّعه للبداية!</div>
+      <div id="myHand" class="hand"></div>
     </section>
   </div>
 
   <script>
     (function () {
-      const tabs = document.querySelectorAll(".tab");
-      const unoSec = document.getElementById("tab-uno");
-      const jkSec = document.getElementById("tab-jackaroo");
+      const canvas = document.getElementById("tableCanvas");
+      const ctx = canvas.getContext("2d");
 
-      tabs.forEach(t => {
-        t.addEventListener("click", () => {
-          const target = t.getAttribute("data-tab");
-          tabs.forEach(b => b.classList.toggle("active", b === t));
-          unoSec.classList.toggle("hidden", target !== "uno");
-          jkSec.classList.toggle("hidden", target !== "jackaroo");
-        });
-      });
+      const turnPill = document.getElementById("turnPill");
+      const colorPill = document.getElementById("colorPill");
+      const statusMsg = document.getElementById("statusMsg");
+      const myCount = document.getElementById("myCount");
+      const myHandEl = document.getElementById("myHand");
+      const drawBtn = document.getElementById("drawBtn");
+      const newBtn = document.getElementById("newBtn");
 
-      // ================= UNO =================
       const COLORS = ["red", "blue", "green", "yellow"];
+      const COLOR_HEX = { red: "#991b1b", blue: "#1e40af", green: "#166534", yellow: "#854d0e", wild: "#1f2937" };
       const COLOR_AR = { red: "أحمر", blue: "أزرق", green: "أخضر", yellow: "أصفر" };
-      const VALUES = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "+2", "SKIP"];
+      const VALS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "+2", "SKIP"];
+
+      // Seats: 0 = You (bottom), 1 = Left, 2 = Top (Front), 3 = Right
+      const SEATS = [
+        { name: "أنت", x: 560, y: 405, role: "you" },
+        { name: "لاعب يسار", x: 185, y: 235, role: "bot" },
+        { name: "لاعب أمامك", x: 560, y: 92, role: "bot" },
+        { name: "لاعب يمين", x: 935, y: 235, role: "bot" }
+      ];
 
       let deck = [];
-      let pHand = [];
-      let bHand = [];
-      let topCard = null;
+      let hands = [[], [], [], []];
+      let topCard = { color: "red", value: "5", wild: false };
       let activeColor = "red";
-      let playerTurn = true;
-      let unoOver = false;
+      let currentSeat = 0;
+      let gameOver = false;
 
-      const unoTurnEl = document.getElementById("unoTurn");
-      const unoColorEl = document.getElementById("unoColor");
-      const unoBotCountEl = document.getElementById("unoBotCount");
-      const topCardEl = document.getElementById("topCard");
-      const playerHandEl = document.getElementById("playerHand");
-      const unoLogEl = document.getElementById("unoLog");
-      const unoDrawBtn = document.getElementById("unoDrawBtn");
-      const unoNewBtn = document.getElementById("unoNewBtn");
+      // Animated drawn card on table
+      let drawAnim = null; // { fromX, fromY, toX, toY, t }
 
-      function buildDeck() {
-        const d = [];
+      function makeDeck() {
+        const arr = [];
         for (const c of COLORS) {
-          for (const v of VALUES) {
-            d.push({ color: c, value: v, wild: false });
-            d.push({ color: c, value: v, wild: false });
+          for (const v of VALS) {
+            arr.push({ color: c, value: v, wild: false });
+            arr.push({ color: c, value: v, wild: false });
           }
         }
-        for (let i = 0; i < 4; i++) {
-          d.push({ color: "wild", value: "WILD", wild: true });
-        }
-        for (let i = d.length - 1; i > 0; i--) {
+        for (let i = 0; i < 4; i++) arr.push({ color: "wild", value: "WILD", wild: true });
+        for (let i = arr.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [d[i], d[j]] = [d[j], d[i]];
+          [arr[i], arr[j]] = [arr[j], arr[i]];
         }
-        return d;
+        return arr;
       }
 
-      function drawOne() {
-        if (!deck.length) deck = buildDeck();
+      function drawCard() {
+        if (!deck.length) deck = makeDeck();
         return deck.pop();
       }
 
@@ -381,222 +266,235 @@
         return card.color === activeColor || card.value === topCard.value;
       }
 
-      function renderUno() {
-        unoTurnEl.textContent = "الدور: " + (unoOver ? "انتهت" : (playerTurn ? "أنت" : "البوت"));
-        unoColorEl.textContent = "اللون الحالي: " + (COLOR_AR[activeColor] || activeColor);
-        unoBotCountEl.textContent = "أوراق البوت: " + bHand.length;
-
-        topCardEl.className = "pile-card c-" + (topCard.wild ? activeColor : topCard.color);
-        topCardEl.textContent = topCard.value;
-
-        playerHandEl.innerHTML = "";
-        pHand.forEach((card, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "uno-play c-" + card.color;
-          btn.innerHTML = `<span>${card.value}</span><small style="font-size:0.7rem;">${card.wild ? "جوكر" : COLOR_AR[card.color]}</small>`;
-          btn.addEventListener("click", () => playPlayerCard(idx));
-          playerHandEl.appendChild(btn);
-        });
+      function triggerDrawAnim(targetSeatIdx) {
+        const target = SEATS[targetSeatIdx];
+        drawAnim = {
+          fromX: 505,
+          fromY: 235,
+          toX: target.x,
+          toY: target.y,
+          t: 0
+        };
       }
 
-      function checkUnoWin() {
-        if (pHand.length === 0) {
-          unoOver = true;
-          unoLogEl.textContent = "مبروك! خلصت أوراقك وفزت بجولة أونو.";
-          renderUno();
-          return true;
-        }
-        if (bHand.length === 0) {
-          unoOver = true;
-          unoLogEl.textContent = "البوت خلّص أوراقه أولاً. جرّب جولة جديدة!";
-          renderUno();
+      function nextSeat() {
+        currentSeat = (currentSeat + 1) % 4;
+      }
+
+      function checkWin(seatIdx) {
+        if (hands[seatIdx].length === 0) {
+          gameOver = true;
+          statusMsg.textContent = seatIdx === 0 ? "مبروك! أنهيت أوراقك وفزت على الطاولة." : `${SEATS[seatIdx].name} أنهى أوراقه أولاً!`;
+          renderUI();
           return true;
         }
         return false;
       }
 
-      function applyCardEffect(card, byPlayer) {
+      function playCard(seatIdx, cardIdx) {
+        if (gameOver || seatIdx !== currentSeat) return;
+        const card = hands[seatIdx][cardIdx];
+        if (!card || !canPlay(card)) return;
+
+        hands[seatIdx].splice(cardIdx, 1);
         topCard = card;
-        if (card.wild) {
-          activeColor = COLORS[Math.floor(Math.random() * COLORS.length)];
-        } else {
-          activeColor = card.color;
-        }
+        activeColor = card.wild ? COLORS[Math.floor(Math.random() * COLORS.length)] : card.color;
 
-        let skipNext = false;
+        let skipExtra = false;
         if (card.value === "+2") {
-          const targetHand = byPlayer ? bHand : pHand;
-          targetHand.push(drawOne(), drawOne());
-          skipNext = true;
-          unoLogEl.textContent = (byPlayer ? "أنت" : "البوت") + " لعب +2 وسحب الخصم ورقتين وتخطى دوره!";
+          const victim = (seatIdx + 1) % 4;
+          hands[victim].push(drawCard(), drawCard());
+          skipExtra = true;
+          statusMsg.textContent = `${SEATS[seatIdx].name} رمى +2 على ${SEATS[victim].name}!`;
         } else if (card.value === "SKIP") {
-          skipNext = true;
-          unoLogEl.textContent = (byPlayer ? "أنت" : "البوت") + " لعب SKIP وتخطى الدور!";
+          skipExtra = true;
+          statusMsg.textContent = `${SEATS[seatIdx].name} رمى SKIP وتخطى الدور!`;
         } else {
-          unoLogEl.textContent = (byPlayer ? "أنت" : "البوت") + " لعب " + card.value + " (" + COLOR_AR[activeColor] + ")";
+          statusMsg.textContent = `${SEATS[seatIdx].name} لعب (${card.value}) بلون ${COLOR_AR[activeColor]}`;
         }
 
-        if (checkUnoWin()) return;
+        if (checkWin(seatIdx)) return;
 
-        if (skipNext) {
-          playerTurn = byPlayer;
-        } else {
-          playerTurn = !byPlayer;
-        }
-        renderUno();
-        if (!unoOver && !playerTurn) {
-          setTimeout(botUnoTurn, 650);
+        nextSeat();
+        if (skipExtra) nextSeat();
+
+        renderUI();
+        scheduleBotIfNeeded();
+      }
+
+      function drawForSeat(seatIdx) {
+        if (gameOver || seatIdx !== currentSeat) return;
+        hands[seatIdx].push(drawCard());
+        triggerDrawAnim(seatIdx);
+        statusMsg.textContent = `${SEATS[seatIdx].name} سحب ورقة من الطاولة.`;
+        nextSeat();
+        renderUI();
+        scheduleBotIfNeeded();
+      }
+
+      function scheduleBotIfNeeded() {
+        if (gameOver || currentSeat === 0) return;
+        const botIdx = currentSeat;
+        setTimeout(() => {
+          if (gameOver || currentSeat !== botIdx) return;
+          const playableIdx = hands[botIdx].findIndex(canPlay);
+          if (playableIdx !== -1) {
+            playCard(botIdx, playableIdx);
+          } else {
+            drawForSeat(botIdx);
+          }
+        }, 750);
+      }
+
+      function renderUI() {
+        turnPill.textContent = "الدور: " + (gameOver ? "انتهت" : SEATS[currentSeat].name);
+        colorPill.textContent = "اللون: " + COLOR_AR[activeColor];
+        myCount.textContent = "أوراقك: " + hands[0].length;
+
+        myHandEl.innerHTML = "";
+        hands[0].forEach((c, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "card-btn c-" + c.color;
+          b.innerHTML = `<span>${c.value}</span><small style="font-size:0.68rem;">${c.wild ? "جوكر" : COLOR_AR[c.color]}</small>`;
+          b.addEventListener("click", () => {
+            if (currentSeat === 0 && !gameOver) {
+              if (!canPlay(c)) {
+                statusMsg.textContent = `لا يمكنك لعب هذه الورقة؛ المطلوب لون ${COLOR_AR[activeColor]} أو رقم/رمز ${topCard.value}.`;
+                return;
+              }
+              playCard(0, i);
+            }
+          });
+          myHandEl.appendChild(b);
+        });
+      }
+
+      function drawHandFan(cx, cy, count, angleBase) {
+        const show = Math.min(count, 9);
+        for (let i = 0; i < show; i++) {
+          const offset = i - (show - 1) / 2;
+          ctx.save();
+          ctx.translate(cx + offset * 14, cy);
+          ctx.rotate(angleBase + offset * 0.08);
+          ctx.fillStyle = "#1d2433";
+          ctx.strokeStyle = "#d4af37";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(-16, -24, 32, 48, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
         }
       }
 
-      function playPlayerCard(index) {
-        if (unoOver || !playerTurn) return;
-        const card = pHand[index];
-        if (!canPlay(card)) {
-          unoLogEl.textContent = "هذه الورقة لا تطابق اللون (" + COLOR_AR[activeColor] + ") ولا القيمة (" + topCard.value + ").";
-          return;
+      function drawScene() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Ambient dark room glow
+        const bgGrad = ctx.createRadialGradient(560, 235, 60, 560, 235, 540);
+        bgGrad.addColorStop(0, "#191c24");
+        bgGrad.addColorStop(1, "#050608");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Table surface
+        ctx.save();
+        ctx.fillStyle = "#11151d";
+        ctx.strokeStyle = "rgba(212, 175, 55, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(560, 235, 340, 145, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Center draw pile
+        ctx.fillStyle = "#1b2130";
+        ctx.strokeStyle = "rgba(255,255,255,0.28)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(475, 198, 56, 78, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#d4af37";
+        ctx.font = "bold 12px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("سحب", 503, 242);
+
+        // Center discard top card
+        ctx.fillStyle = COLOR_HEX[topCard.wild ? activeColor : topCard.color] || "#7f1d1d";
+        ctx.strokeStyle = "#f5f5f7";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(565, 198, 56, 78, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillText(topCard.value, 593, 244);
+
+        // 3 opponents' hands in hand + labels
+        drawHandFan(185, 200, hands[1].length, 0.35);
+        drawHandFan(560, 62, hands[2].length, Math.PI);
+        drawHandFan(935, 200, hands[3].length, -0.35);
+
+        const labelCoords = [
+          { x: 560, y: 444, text: `أنت (${hands[0].length})` },
+          { x: 185, y: 266, text: `${SEATS[1].name} (${hands[1].length})` },
+          { x: 560, y: 112, text: `${SEATS[2].name} (${hands[2].length})` },
+          { x: 935, y: 266, text: `${SEATS[3].name} (${hands[3].length})` }
+        ];
+
+        labelCoords.forEach((lb, idx) => {
+          ctx.fillStyle = currentSeat === idx && !gameOver ? "#d4af37" : "#d1d5db";
+          ctx.font = "bold 14px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(lb.text, lb.x, lb.y);
+        });
+
+        // Animated card being drawn
+        if (drawAnim) {
+          drawAnim.t += 0.08;
+          const p = Math.min(1, drawAnim.t);
+          const ax = drawAnim.fromX + (drawAnim.toX - drawAnim.fromX) * p;
+          const ay = drawAnim.fromY + (drawAnim.toY - drawAnim.fromY) * p;
+          ctx.fillStyle = "#d4af37";
+          ctx.beginPath();
+          ctx.roundRect(ax - 16, ay - 22, 32, 44, 6);
+          ctx.fill();
+          if (p >= 1) drawAnim = null;
         }
-        pHand.splice(index, 1);
-        applyCardEffect(card, true);
+
+        requestAnimationFrame(drawScene);
       }
 
-      function botUnoTurn() {
-        if (unoOver || playerTurn) return;
-        const idx = bHand.findIndex(canPlay);
-        if (idx !== -1) {
-          const card = bHand.splice(idx, 1)[0];
-          applyCardEffect(card, false);
-        } else {
-          bHand.push(drawOne());
-          unoLogEl.textContent = "البوت لم يجد ورقة مناسبة وسحب ورقة.";
-          playerTurn = true;
-          renderUno();
-        }
-      }
-
-      unoDrawBtn.addEventListener("click", () => {
-        if (unoOver || !playerTurn) return;
-        pHand.push(drawOne());
-        unoLogEl.textContent = "سحبت ورقة جديدة.";
-        playerTurn = false;
-        renderUno();
-        setTimeout(botUnoTurn, 650);
-      });
-
-      function startUno() {
-        deck = buildDeck();
-        pHand = Array.from({ length: 7 }, drawOne);
-        bHand = Array.from({ length: 7 }, drawOne);
+      function startTable() {
+        deck = makeDeck();
+        hands = [
+          Array.from({ length: 7 }, drawCard),
+          Array.from({ length: 7 }, drawCard),
+          Array.from({ length: 7 }, drawCard),
+          Array.from({ length: 7 }, drawCard)
+        ];
         do {
-          topCard = drawOne();
+          topCard = drawCard();
         } while (topCard.wild);
         activeColor = topCard.color;
-        playerTurn = true;
-        unoOver = false;
-        unoLogEl.textContent = "بدأت جولة أونو! دورك الآن.";
-        renderUno();
+        currentSeat = 0;
+        gameOver = false;
+        statusMsg.textContent = "بدأت الجلسة على طاولة Elt — دورك الآن.";
+        renderUI();
       }
 
-      unoNewBtn.addEventListener("click", startUno);
-      startUno();
-
-      // ================= JACKAROO BOARD =================
-      const TOTAL_CELLS = 20;
-      const JK_CARDS = [
-        { label: "1 خطوة", steps: 1 },
-        { label: "2 خطوتين", steps: 2 },
-        { label: "3 خطوات", steps: 3 },
-        { label: "4 خطوات", steps: 4 },
-        { label: "5 خطوات", steps: 5 },
-        { label: "6 خطوات", steps: 6 },
-        { label: "تبديل / +2", steps: 2 }
-      ];
-
-      let pPos = 0;
-      let bPos = 0;
-      let jkTurnPlayer = true;
-      let jkOver = false;
-
-      const jkTrackEl = document.getElementById("jkTrack");
-      const jkTurnEl = document.getElementById("jkTurn");
-      const jkCardPillEl = document.getElementById("jkCardPill");
-      const jkPosPillEl = document.getElementById("jkPosPill");
-      const jkPlayBtn = document.getElementById("jkPlayBtn");
-      const jkResetBtn = document.getElementById("jkResetBtn");
-      const jkLogEl = document.getElementById("jkLog");
-
-      function renderJackaroo() {
-        jkTrackEl.innerHTML = "";
-        for (let i = 0; i < TOTAL_CELLS; i++) {
-          const cell = document.createElement("div");
-          cell.className = "cell" + (i === TOTAL_CELLS - 1 ? " home" : "");
-          const tokens = [];
-          if (pPos === i) tokens.push("♔");
-          if (bPos === i) tokens.push("♚");
-          cell.innerHTML = `<div>${i === TOTAL_CELLS - 1 ? "البيت ★" : "خانة " + i}</div><div class="tokens">${tokens.join(" ") || "·"}</div>`;
-          jkTrackEl.appendChild(cell);
-        }
-        jkTurnEl.textContent = "الدور: " + (jkOver ? "انتهت" : (jkTurnPlayer ? "أنت (♔)" : "البوت (♚)"));
-        jkPosPillEl.textContent = `موقعك: ${pPos}/${TOTAL_CELLS - 1} | البوت: ${bPos}/${TOTAL_CELLS - 1}`;
-      }
-
-      function stepJackaroo(isPlayer) {
-        if (jkOver) return;
-        const card = JK_CARDS[Math.floor(Math.random() * JK_CARDS.length)];
-        jkCardPillEl.textContent = "الكرت: " + card.label;
-
-        if (isPlayer) {
-          pPos = Math.min(TOTAL_CELLS - 1, pPos + card.steps);
-          if (pPos > 0 && pPos < TOTAL_CELLS - 1 && pPos === bPos) {
-            bPos = 0;
-            jkLogEl.textContent = "أكلت حجر البوت وأرجعته للبداية! وتقدمت إلى الخانة " + pPos;
-          } else {
-            jkLogEl.textContent = "تقدمت بـ (" + card.label + ") إلى الخانة " + pPos;
-          }
-          if (pPos === TOTAL_CELLS - 1) {
-            jkOver = true;
-            jkLogEl.textContent = "مبروك! وصلت للبيت أولاً وفزت بجولة جاكارو!";
-            renderJackaroo();
-            return;
-          }
-          jkTurnPlayer = false;
-          renderJackaroo();
-          setTimeout(() => stepJackaroo(false), 650);
-        } else {
-          bPos = Math.min(TOTAL_CELLS - 1, bPos + card.steps);
-          if (bPos > 0 && bPos < TOTAL_CELLS - 1 && bPos === pPos) {
-            pPos = 0;
-            jkLogEl.textContent = "البوت أكل حجرك وأرجعك للبداية وتقدم إلى الخانة " + bPos;
-          } else {
-            jkLogEl.textContent = "البوت تقدم بـ (" + card.label + ") إلى الخانة " + bPos;
-          }
-          if (bPos === TOTAL_CELLS - 1) {
-            jkOver = true;
-            jkLogEl.textContent = "البوت وصل للبيت أولاً. جرّب إعادة اللوحة!";
-            renderJackaroo();
-            return;
-          }
-          jkTurnPlayer = true;
-          renderJackaroo();
-        }
-      }
-
-      function resetJackaroo() {
-        pPos = 0;
-        bPos = 0;
-        jkTurnPlayer = true;
-        jkOver = false;
-        jkCardPillEl.textContent = "آخر كرت: —";
-        jkLogEl.textContent = "بدأت جولة جاكارو! اسحب كرتاً للتحرك.";
-        renderJackaroo();
-      }
-
-      jkPlayBtn.addEventListener("click", () => {
-        if (jkTurnPlayer && !jkOver) stepJackaroo(true);
+      drawBtn.addEventListener("click", () => {
+        if (currentSeat === 0 && !gameOver) drawForSeat(0);
       });
-      jkResetBtn.addEventListener("click", resetJackaroo);
-      resetJackaroo();
+
+      newBtn.addEventListener("click", startTable);
+
+      startTable();
+      requestAnimationFrame(drawScene);
     })();
   </script>
 </body>
