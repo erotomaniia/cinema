@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elt Hub — STAY WITH US</title>
+  <title>Elt Stage — STAY WITH US</title>
   <style>
     * {
       box-sizing: border-box;
@@ -20,7 +20,7 @@
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
     }
 
@@ -74,106 +74,19 @@
       margin-top: 2px;
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tab {
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: #141822;
-      color: #f5f5f7;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab.active {
-      background: #d4af37;
-      color: #07080a;
-      border-color: #d4af37;
-    }
-
     .card {
       background: #10131a;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 16px;
-      padding: 18px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #191e29;
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn.light {
-      background: #f5f5f7;
-      color: #07080a;
-    }
-
-    .poll-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin: 14px 0;
-    }
-
-    .poll-opt {
-      padding: 14px;
-      border-radius: 12px;
-      background: #151923;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .timer-display {
-      font-size: 3rem;
-      font-weight: 800;
-      text-align: center;
-      color: #d4af37;
-      padding: 24px 12px;
-      border-radius: 14px;
-      background: #151923;
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      padding: 16px;
       margin-bottom: 14px;
-      font-variant-numeric: tabular-nums;
     }
 
-    .topic-box {
-      padding: 20px;
-      border-radius: 14px;
-      background: #151923;
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      font-size: 1.15rem;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 14px;
-      min-height: 110px;
-      display: grid;
-      place-items: center;
-    }
-
-    .row {
+    .bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
+      margin-bottom: 12px;
     }
 
     .input {
@@ -184,7 +97,57 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: #151923;
       color: #fff;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+    }
+
+    .btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #191e29;
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn.gold {
+      background: #d4af37;
+      color: #07080a;
+      border-color: #d4af37;
+    }
+
+    .frame-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #040507;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -194,158 +157,83 @@
       <div class="brand">
         <div class="badge">Elt</div>
         <div>
-          <div class="title">Elt Hub</div>
+          <div class="title">Elt Stage</div>
           <div class="sub">STAY WITH US</div>
           <div class="quote">Cold water feels warm when your hands are freezing.</div>
         </div>
       </div>
     </header>
 
-    <nav class="tabs">
-      <button class="tab active" data-tab="poll" type="button">1. تصويت سريع للروم</button>
-      <button class="tab" data-tab="timer" type="button">2. مؤقت الجلسة</button>
-      <button class="tab" data-tab="topics" type="button">3. بطاقات سوالف ونقاش</button>
-    </nav>
-
-    <!-- 1. POLL -->
-    <section id="tab-poll" class="card">
-      <div class="row" style="margin-bottom:10px;">
-        <input id="pollQuestionInput" class="input" type="text" value="وش نسوي الحين في الروم؟" />
-        <button id="resetVotesBtn" class="btn" type="button">تصفير الأصوات</button>
+    <section class="card">
+      <div class="bar">
+        <input id="ytInput" class="input" type="text" placeholder="الصق رابط يوتيوب أو ID المقطع هنا..." />
+        <button id="loadBtn" class="btn gold" type="button">تشغيل المقطع</button>
+        <a id="externalLink" class="btn" href="https://www.youtube.com/watch?v=btgsx2rbRXY" target="_blank" rel="noopener noreferrer">فتح على YouTube</a>
       </div>
-      <div id="pollQuestionShow" style="font-weight:700;font-size:1.05rem;color:#d4af37;">وش نسوي الحين في الروم؟</div>
 
-      <div class="poll-grid">
-        <div class="poll-opt">
-          <div style="font-weight:700;">خيار أ</div>
-          <div id="v0" style="color:#9ca3af;font-size:0.88rem;">الأصوات: 0</div>
-          <button id="b0" class="btn light" type="button">+1 صوت لـ أ</button>
-        </div>
-        <div class="poll-opt">
-          <div style="font-weight:700;">خيار ب</div>
-          <div id="v1" style="color:#9ca3af;font-size:0.88rem;">الأصوات: 0</div>
-          <button id="b1" class="btn light" type="button">+1 صوت لـ ب</button>
-        </div>
-        <div class="poll-opt">
-          <div style="font-weight:700;">خيار ج</div>
-          <div id="v2" style="color:#9ca3af;font-size:0.88rem;">الأصوات: 0</div>
-          <button id="b2" class="btn light" type="button">+1 صوت لـ ج</button>
-        </div>
+      <div class="frame-box">
+        <iframe
+          id="ytFrame"
+          src="https://www.youtube.com/embed/btgsx2rbRXY?rel=0"
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
       </div>
-    </section>
 
-    <!-- 2. TIMER -->
-    <section id="tab-timer" class="card hidden">
-      <div id="timerClock" class="timer-display">15:00</div>
-      <div class="row">
-        <button id="startTimerBtn" class="btn light" type="button">بدء / إيقاف</button>
-        <button id="set15Btn" class="btn" type="button">15 دقيقة</button>
-        <button id="set25Btn" class="btn" type="button">25 دقيقة</button>
-        <button id="resetTimerBtn" class="btn" type="button">إعادة ضبط</button>
+      <div class="presets">
+        <button class="btn" data-vid="btgsx2rbRXY" type="button">الكرفان — الحلقة الرئيسية</button>
+        <button class="btn" data-vid="b9Pcm-QPU6g" type="button">الكرفان — القصيم</button>
+        <button class="btn" data-vid="smYdqkL7XKw" type="button">الكرفان — حائل</button>
+        <button class="btn" data-vid="AyR17d8rQVA" type="button">الكرفان — حلقة 10 ديسمبر</button>
       </div>
-    </section>
 
-    <!-- 3. TOPICS -->
-    <section id="tab-topics" class="card hidden">
-      <div id="topicOut" class="topic-box">اضغط "موضوع جديد" لفتح فكرة نقاش أو سؤال للروم</div>
-      <div class="row">
-        <button id="newTopicBtn" class="btn light" type="button">موضوع جديد</button>
-      </div>
+      <p class="hint">
+        ملاحظة: إذا طلع الإطار أسود أو رفض التشغيل داخل Discord Activity بسبب قيود الإطارات في ديسكورد/يوتيوب، اضغط <strong>فتح على YouTube</strong> لتشغيله بصوت كامل وواضح مباشرة.
+      </p>
     </section>
   </div>
 
   <script>
     (function () {
-      const tabs = document.querySelectorAll(".tab");
-      const secs = {
-        poll: document.getElementById("tab-poll"),
-        timer: document.getElementById("tab-timer"),
-        topics: document.getElementById("tab-topics")
-      };
+      const ytInput = document.getElementById("ytInput");
+      const loadBtn = document.getElementById("loadBtn");
+      const ytFrame = document.getElementById("ytFrame");
+      const externalLink = document.getElementById("externalLink");
+      const presetBtns = document.querySelectorAll("[data-vid]");
 
-      tabs.forEach(t => {
-        t.addEventListener("click", () => {
-          const k = t.getAttribute("data-tab");
-          tabs.forEach(b => b.classList.toggle("active", b === t));
-          Object.keys(secs).forEach(key => secs[key].classList.toggle("hidden", key !== k));
-        });
+      function extractId(raw) {
+        const s = String(raw || "").trim();
+        if (!s) return null;
+        if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+        const m1 = s.match(/(?:v=|\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        return m1 ? m1[1] : null;
+      }
+
+      function playVideo(vid) {
+        if (!vid) return;
+        ytFrame.src = `https://www.youtube.com/embed/${vid}?rel=0`;
+        externalLink.href = `https://www.youtube.com/watch?v=${vid}`;
+      }
+
+      loadBtn.addEventListener("click", () => {
+        const id = extractId(ytInput.value);
+        if (id) playVideo(id);
       });
 
-      // Poll
-      const votes = [0, 0, 0];
-      const qInput = document.getElementById("pollQuestionInput");
-      const qShow = document.getElementById("pollQuestionShow");
-      const vEls = [document.getElementById("v0"), document.getElementById("v1"), document.getElementById("v2")];
-      const bEls = [document.getElementById("b0"), document.getElementById("b1"), document.getElementById("b2")];
-      const resetVotesBtn = document.getElementById("resetVotesBtn");
-
-      function renderVotes() {
-        qShow.textContent = qInput.value.trim() || "تصويت الروم";
-        votes.forEach((v, i) => { vEls[i].textContent = "الأصوات: " + v; });
-      }
-      qInput.addEventListener("input", renderVotes);
-      bEls.forEach((b, i) => b.addEventListener("click", () => { votes[i]++; renderVotes(); }));
-      resetVotesBtn.addEventListener("click", () => { votes[0] = votes[1] = votes[2] = 0; renderVotes(); });
-
-      // Timer
-      let baseSec = 15 * 60;
-      let remSec = baseSec;
-      let running = false;
-      let iv = null;
-      const clockEl = document.getElementById("timerClock");
-
-      function renderClock() {
-        const m = String(Math.floor(remSec / 60)).padStart(2, "0");
-        const s = String(remSec % 60).padStart(2, "0");
-        clockEl.textContent = `${m}:${s}`;
-      }
-
-      function setPreset(mins) {
-        clearInterval(iv);
-        running = false;
-        baseSec = mins * 60;
-        remSec = baseSec;
-        renderClock();
-      }
-
-      document.getElementById("startTimerBtn").addEventListener("click", () => {
-        if (running) {
-          clearInterval(iv);
-          running = false;
-          return;
+      ytInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const id = extractId(ytInput.value);
+          if (id) playVideo(id);
         }
-        running = true;
-        iv = setInterval(() => {
-          if (remSec > 0) {
-            remSec--;
-            renderClock();
-          } else {
-            clearInterval(iv);
-            running = false;
-          }
-        }, 1000);
       });
 
-      document.getElementById("set15Btn").addEventListener("click", () => setPreset(15));
-      document.getElementById("set25Btn").addEventListener("click", () => setPreset(25));
-      document.getElementById("resetTimerBtn").addEventListener("click", () => {
-        clearInterval(iv);
-        running = false;
-        remSec = baseSec;
-        renderClock();
-      });
-
-      // Topics
-      const TOPICS = [
-        "وش أكثر قرار غيّر روتينك أو يومك مؤخراً؟",
-        "لو تقدر تضيف ميزة واحدة لأي تطبيق تستخدمه يومياً، وش بتكون؟",
-        "أفضل فيلم أو مسلسل أو مقطع شفته الفترة الماضية وليش عجبك؟",
-        "وش الشيء اللي يهدّي جوك بسرعة بعد يوم طويل؟",
-        "لو بنسوي فكرة جديدة في السيرفر الأسبوع الجاي، وش تقترح؟"
-      ];
-      const topicOut = document.getElementById("topicOut");
-      document.getElementById("newTopicBtn").addEventListener("click", () => {
-        topicOut.textContent = TOPICS[Math.floor(Math.random() * TOPICS.length)];
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const vid = btn.getAttribute("data-vid");
+          ytInput.value = `https://www.youtube.com/watch?v=${vid}`;
+          playVideo(vid);
+        });
       });
     })();
   </script>
