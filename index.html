@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elt Action Arcade — STAY WITH US</title>
+  <title>Elt Table Games — STAY WITH US</title>
   <style>
     * {
       box-sizing: border-box;
@@ -20,7 +20,7 @@
     }
 
     .wrap {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -74,14 +74,14 @@
       margin-top: 2px;
     }
 
-    .game-tabs {
+    .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 14px;
     }
 
-    .g-tab {
+    .tab {
       padding: 10px 16px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -92,7 +92,7 @@
       cursor: pointer;
     }
 
-    .g-tab.active {
+    .tab.active {
       background: #d4af37;
       color: #07080a;
       border-color: #d4af37;
@@ -102,26 +102,24 @@
       background: #10131a;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 16px;
-      padding: 16px;
+      padding: 18px;
     }
 
-    .top-bar {
+    .hidden {
+      display: none !important;
+    }
+
+    .bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      margin-bottom: 16px;
     }
 
     .pill {
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: #171c26;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -133,46 +131,125 @@
       border-color: rgba(212, 175, 55, 0.45);
     }
 
-    .actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
     .btn {
-      padding: 8px 13px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: #191e29;
       color: #fff;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn.main {
+    .btn.light {
       background: #f5f5f7;
       color: #07080a;
     }
 
-    canvas {
-      width: 100%;
-      height: 440px;
-      display: block;
-      border-radius: 12px;
-      background: #050609;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      touch-action: none;
+    .uno-table {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #0b0e14;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 16px;
     }
 
-    .footer-note {
-      margin-top: 10px;
-      font-size: 0.82rem;
-      color: #9ca3af;
+    .pile-card {
+      width: 92px;
+      height: 132px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      user-select: none;
+    }
+
+    .c-red { background: #7f1d1d; color: #fecaca; }
+    .c-blue { background: #1e3a8a; color: #bfdbfe; }
+    .c-green { background: #14532d; color: #bbf7d0; }
+    .c-yellow { background: #713f12; color: #fef08a; }
+    .c-wild { background: #1f2937; color: #d4af37; border-color: #d4af37; }
+
+    .hand {
       display: flex;
-      justify-content: space-between;
       flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .uno-play {
+      width: 84px;
+      height: 120px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      transition: transform 0.14s ease;
+    }
+
+    .uno-play:hover {
+      transform: translateY(-4px);
+      border-color: #d4af37;
+    }
+
+    .track {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
       gap: 8px;
+      margin: 16px 0;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      background: #151923;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px;
+      text-align: center;
+    }
+
+    .cell.home {
+      border-color: #d4af37;
+      background: rgba(212, 175, 55, 0.12);
+      color: #d4af37;
+    }
+
+    .tokens {
+      margin-top: 4px;
+      font-size: 0.9rem;
+    }
+
+    .log {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 680px) {
+      .track {
+        grid-template-columns: repeat(5, 1fr);
+      }
     }
   </style>
 </head>
@@ -182,471 +259,344 @@
       <div class="brand">
         <div class="badge">Elt</div>
         <div>
-          <div class="title">Elt Action Arcade</div>
+          <div class="title">Elt Table Club</div>
           <div class="sub">STAY WITH US</div>
           <div class="quote">Cold water feels warm when your hands are freezing.</div>
         </div>
       </div>
     </header>
 
-    <nav class="game-tabs">
-      <button class="g-tab active" data-game="blaster" type="button">1. Elt Blaster (تصويب وتفجير)</button>
-      <button class="g-tab" data-game="arena" type="button">2. Elt Arena (حلبة الارتداد والدروع)</button>
+    <nav class="tabs">
+      <button class="tab active" data-tab="uno" type="button">1. Elt Uno (أونو)</button>
+      <button class="tab" data-tab="jackaroo" type="button">2. Elt Jackaroo (جاكارو)</button>
     </nav>
 
-    <section class="card">
-      <div class="top-bar">
-        <div class="pills">
-          <span id="scorePill" class="pill gold">النقاط: 0</span>
-          <span id="bestPill" class="pill">الأعلى: 0</span>
-          <span id="infoPill" class="pill">الموجة: 1</span>
-          <span id="statePill" class="pill">الحالة: جاري اللعب</span>
+    <!-- UNO -->
+    <section id="tab-uno" class="card">
+      <div class="bar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span id="unoTurn" class="pill gold">الدور: أنت</span>
+          <span id="unoColor" class="pill">اللون الحالي: أحمر</span>
+          <span id="unoBotCount" class="pill">أوراق البوت: 7</span>
         </div>
-
-        <div class="actions">
-          <button id="pauseBtn" class="btn" type="button">إيقاف / استئناف</button>
-          <button id="restartBtn" class="btn main" type="button">إعادة اللعب</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="unoDrawBtn" class="btn" type="button">سحب ورقة</button>
+          <button id="unoNewBtn" class="btn light" type="button">جولة جديدة</button>
         </div>
       </div>
 
-      <canvas id="gameCanvas" width="960" height="440"></canvas>
-
-      <div class="footer-note">
-        <span id="controlText">تحكم: الأسهم أو WASD للحركة — المسافة أو الماوس للإطلاق</span>
-        <span style="color:#22c55e;">● يعمل محلياً داخل النشاط</span>
+      <div class="uno-table">
+        <div>
+          <div style="font-size:0.8rem;color:#9ca3af;margin-bottom:6px;text-align:center;">الورقة الحالية</div>
+          <div id="topCard" class="pile-card c-red">5</div>
+        </div>
       </div>
+
+      <div style="font-size:0.88rem;font-weight:700;margin-bottom:6px;">أوراقك:</div>
+      <div id="playerHand" class="hand"></div>
+      <div id="unoLog" class="log">اختر ورقة مطابقة للون أو الرقم، أو اسحب ورقة.</div>
+    </section>
+
+    <!-- JACKAROO -->
+    <section id="tab-jackaroo" class="card hidden">
+      <div class="bar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span id="jkTurn" class="pill gold">الدور: أنت (♔)</span>
+          <span id="jkCardPill" class="pill">آخر كرت: —</span>
+          <span id="jkPosPill" class="pill">موقعك: 0/19 | البوت: 0/19</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="jkPlayBtn" class="btn light" type="button">سحب ولعب كرت</button>
+          <button id="jkResetBtn" class="btn" type="button">إعادة اللوحة</button>
+        </div>
+      </div>
+
+      <div id="jkTrack" class="track"></div>
+      <div id="jkLog" class="log">اسحب كرتاً للتحرك على المسار نحو خانة النهاية (19). إذا هبطت على خانة المنافس ترجّعه للبداية!</div>
     </section>
   </div>
 
   <script>
     (function () {
-      const canvas = document.getElementById("gameCanvas");
-      const ctx = canvas.getContext("2d");
-
-      const tabs = document.querySelectorAll(".g-tab");
-      const scorePill = document.getElementById("scorePill");
-      const bestPill = document.getElementById("bestPill");
-      const infoPill = document.getElementById("infoPill");
-      const statePill = document.getElementById("statePill");
-      const controlText = document.getElementById("controlText");
-      const pauseBtn = document.getElementById("pauseBtn");
-      const restartBtn = document.getElementById("restartBtn");
-
-      let mode = "blaster";
-      let paused = false;
-      let gameOver = false;
-      let score = 0;
-      let bests = { blaster: 0, arena: 0 };
-      let shake = 0;
-
-      const keys = { up: false, down: false, left: false, right: false, fire: false };
-      let particles = [];
-
-      // --- BLASTER STATE ---
-      let ship = { x: canvas.width / 2, y: canvas.height - 54, r: 18, spd: 7, cooldown: 0 };
-      let bullets = [];
-      let enemies = [];
-      let wave = 1;
-      let spawnTimer = 0;
-
-      // --- ARENA STATE ---
-      let bar = { x: canvas.width / 2 - 70, y: canvas.height - 28, w: 140, h: 14 };
-      let balls = [];
-      let targets = [];
-      let arenaRound = 1;
-
-      function addExplosion(x, y, color, count) {
-        for (let i = 0; i < count; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const spd = 1.5 + Math.random() * 5.5;
-          particles.push({
-            x: x,
-            y: y,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd,
-            life: 22 + Math.random() * 16,
-            color: color,
-            r: 2 + Math.random() * 3
-          });
-        }
-      }
-
-      function updateParticles() {
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vx *= 0.95;
-          p.vy *= 0.95;
-          p.life--;
-          if (p.life <= 0) particles.splice(i, 1);
-        }
-      }
-
-      function drawParticles() {
-        for (const p of particles) {
-          ctx.globalAlpha = Math.max(0, p.life / 35);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(p.x - p.r / 2, p.y - p.r / 2, p.r, p.r);
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      function updateHud() {
-        scorePill.textContent = "النقاط: " + score;
-        bestPill.textContent = "الأعلى: " + bests[mode];
-        if (mode === "blaster") {
-          infoPill.textContent = "الموجة: " + wave;
-          controlText.textContent = "تحكم: الأسهم / WASD للحركة — المسافة أو النقر للإطلاق السريع";
-        } else {
-          infoPill.textContent = "الجولة: " + arenaRound + " | الكرات: " + balls.length;
-          controlText.textContent = "تحكم: الأسهم ⬅️ ➡️ أو الماوس / اللمس لتحريك المنصة";
-        }
-      }
-
-      function endRound(reason) {
-        gameOver = true;
-        shake = 10;
-        if (score > bests[mode]) bests[mode] = score;
-        statePill.textContent = "الحالة: " + reason;
-        updateHud();
-      }
-
-      function buildArenaTargets(round) {
-        targets = [];
-        const cols = 10;
-        const rows = Math.min(5, 2 + round);
-        const gap = 10;
-        const totalW = canvas.width - 80;
-        const tw = (totalW - gap * (cols - 1)) / cols;
-        const th = 26;
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const hp = r === 0 ? 2 : 1;
-            targets.push({
-              x: 40 + c * (tw + gap),
-              y: 38 + r * (th + gap),
-              w: tw,
-              h: th,
-              hp: hp,
-              maxHp: hp
-            });
-          }
-        }
-      }
-
-      function spawnArenaBall(x, y, vx, vy) {
-        balls.push({ x: x, y: y, r: 9, vx: vx, vy: vy });
-      }
-
-      function initGame(newMode) {
-        if (newMode) mode = newMode;
-        paused = false;
-        gameOver = false;
-        score = 0;
-        particles = [];
-        shake = 0;
-        statePill.textContent = "الحالة: قيد اللعب";
-
-        if (mode === "blaster") {
-          ship = { x: canvas.width / 2, y: canvas.height - 54, r: 18, spd: 7, cooldown: 0 };
-          bullets = [];
-          enemies = [];
-          wave = 1;
-          spawnTimer = 0;
-        } else {
-          arenaRound = 1;
-          bar = { x: canvas.width / 2 - 70, y: canvas.height - 28, w: 140, h: 14 };
-          balls = [];
-          buildArenaTargets(arenaRound);
-          spawnArenaBall(canvas.width / 2, bar.y - 22, 4.8, -5.2);
-        }
-
-        updateHud();
-      }
-
-      function stepBlaster() {
-        if (keys.left) ship.x -= ship.spd;
-        if (keys.right) ship.x += ship.spd;
-        if (keys.up) ship.y -= ship.spd;
-        if (keys.down) ship.y += ship.spd;
-
-        ship.x = Math.max(24, Math.min(canvas.width - 24, ship.x));
-        ship.y = Math.max(90, Math.min(canvas.height - 24, ship.y));
-
-        if (ship.cooldown > 0) ship.cooldown--;
-        if (keys.fire && ship.cooldown === 0) {
-          bullets.push({ x: ship.x, y: ship.y - 18, vy: -10 });
-          ship.cooldown = 10;
-        }
-
-        for (let i = bullets.length - 1; i >= 0; i--) {
-          bullets[i].y += bullets[i].vy;
-          if (bullets[i].y < -15) bullets.splice(i, 1);
-        }
-
-        wave = 1 + Math.floor(score / 120);
-        spawnTimer++;
-        const rate = Math.max(14, 34 - wave * 3);
-        if (spawnTimer % rate === 0) {
-          const heavy = Math.random() < 0.28;
-          enemies.push({
-            x: 36 + Math.random() * (canvas.width - 72),
-            y: -24,
-            r: heavy ? 20 : 14,
-            hp: heavy ? 2 : 1,
-            vy: (heavy ? 2.1 : 3.2) + Math.min(3.5, wave * 0.35),
-            heavy: heavy
-          });
-        }
-
-        for (let ei = enemies.length - 1; ei >= 0; ei--) {
-          const en = enemies[ei];
-          en.y += en.vy;
-
-          // Bullet hit
-          let destroyed = false;
-          for (let bi = bullets.length - 1; bi >= 0; bi--) {
-            const b = bullets[bi];
-            if (Math.hypot(b.x - en.x, b.y - en.y) < en.r + 6) {
-              bullets.splice(bi, 1);
-              en.hp--;
-              if (en.hp <= 0) {
-                score += en.heavy ? 25 : 10;
-                if (score > bests.blaster) bests.blaster = score;
-                addExplosion(en.x, en.y, en.heavy ? "#d4af37" : "#ef4444", 12);
-                shake = 4;
-                enemies.splice(ei, 1);
-                destroyed = true;
-                updateHud();
-              }
-              break;
-            }
-          }
-          if (destroyed) continue;
-
-          // Ship hit
-          if (Math.hypot(en.x - ship.x, en.y - ship.y) < en.r + ship.r - 3) {
-            addExplosion(ship.x, ship.y, "#f5f5f7", 24);
-            endRound("دمّرت المركبة — انتهت الجولة");
-            return;
-          }
-
-          if (en.y > canvas.height + 30) {
-            enemies.splice(ei, 1);
-          }
-        }
-      }
-
-      function drawBlaster() {
-        // Bullets
-        ctx.fillStyle = "#d4af37";
-        for (const b of bullets) {
-          ctx.fillRect(b.x - 2.5, b.y - 8, 5, 14);
-        }
-
-        // Enemies
-        for (const en of enemies) {
-          ctx.fillStyle = en.heavy ? "#f59e0b" : "#ef4444";
-          ctx.beginPath();
-          ctx.arc(en.x, en.y, en.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Ship
-        ctx.fillStyle = "#f5f5f7";
-        ctx.beginPath();
-        ctx.moveTo(ship.x, ship.y - ship.r);
-        ctx.lineTo(ship.x + ship.r * 0.85, ship.y + ship.r);
-        ctx.lineTo(ship.x, ship.y + ship.r * 0.55);
-        ctx.lineTo(ship.x - ship.r * 0.85, ship.y + ship.r);
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      function stepArena() {
-        if (keys.left) bar.x -= 9;
-        if (keys.right) bar.x += 9;
-        bar.x = Math.max(8, Math.min(canvas.width - bar.w - 8, bar.x));
-
-        for (let i = balls.length - 1; i >= 0; i--) {
-          const bl = balls[i];
-          bl.x += bl.vx;
-          bl.y += bl.vy;
-
-          if (bl.x - bl.r < 0) { bl.x = bl.r; bl.vx = Math.abs(bl.vx); }
-          if (bl.x + bl.r > canvas.width) { bl.x = canvas.width - bl.r; bl.vx = -Math.abs(bl.vx); }
-          if (bl.y - bl.r < 0) { bl.y = bl.r; bl.vy = Math.abs(bl.vy); }
-
-          if (bl.y - bl.r > canvas.height) {
-            balls.splice(i, 1);
-            continue;
-          }
-
-          if (
-            bl.vy > 0 &&
-            bl.y + bl.r >= bar.y &&
-            bl.y - bl.r <= bar.y + bar.h &&
-            bl.x >= bar.x &&
-            bl.x <= bar.x + bar.w
-          ) {
-            const offset = (bl.x - (bar.x + bar.w / 2)) / (bar.w / 2);
-            const speed = Math.min(9.5, Math.hypot(bl.vx, bl.vy) * 1.03);
-            bl.vx = offset * speed * 0.85;
-            bl.vy = -Math.sqrt(Math.max(9, speed * speed - bl.vx * bl.vx));
-          }
-
-          for (const t of targets) {
-            if (t.hp <= 0) continue;
-            if (bl.x + bl.r > t.x && bl.x - bl.r < t.x + t.w && bl.y + bl.r > t.y && bl.y - bl.r < t.y + t.h) {
-              t.hp--;
-              bl.vy *= -1;
-              addExplosion(bl.x, bl.y, t.maxHp === 2 ? "#d4af37" : "#9ca3af", 8);
-              if (t.hp <= 0) {
-                score += t.maxHp === 2 ? 25 : 15;
-                if (score > bests.arena) bests.arena = score;
-                updateHud();
-              }
-              break;
-            }
-          }
-        }
-
-        if (balls.length === 0) {
-          endRound("سقطت الكرات — انتهت الجولة");
-          return;
-        }
-
-        if (targets.every(t => t.hp <= 0)) {
-          arenaRound++;
-          score += 60;
-          buildArenaTargets(arenaRound);
-          spawnArenaBall(canvas.width / 2, bar.y - 24, 5.2, -5.6);
-          updateHud();
-        }
-      }
-
-      function drawArena() {
-        for (const t of targets) {
-          if (t.hp <= 0) continue;
-          ctx.fillStyle = t.hp === 2 ? "#d4af37" : "#374151";
-          ctx.fillRect(t.x, t.y, t.w, t.h);
-        }
-
-        ctx.fillStyle = "#f5f5f7";
-        ctx.fillRect(bar.x, bar.y, bar.w, bar.h);
-
-        ctx.fillStyle = "#d4af37";
-        for (const bl of balls) {
-          ctx.beginPath();
-          ctx.arc(bl.x, bl.y, bl.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      function loop() {
-        if (!paused && !gameOver) {
-          if (mode === "blaster") stepBlaster();
-          else stepArena();
-        }
-        updateParticles();
-
-        ctx.save();
-        if (shake > 0) {
-          ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
-          shake *= 0.82;
-          if (shake < 0.4) shake = 0;
-        }
-
-        ctx.fillStyle = "#050609";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        if (mode === "blaster") drawBlaster();
-        else drawArena();
-
-        drawParticles();
-
-        if (gameOver) {
-          ctx.fillStyle = "rgba(0,0,0,0.75)";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 28px sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("انتهت الجولة — اضغط إعادة اللعب", canvas.width / 2, canvas.height / 2 - 10);
-          ctx.fillStyle = "#d4af37";
-          ctx.font = "19px sans-serif";
-          ctx.fillText("نتيجتك: " + score + " نقطة", canvas.width / 2, canvas.height / 2 + 26);
-        }
-
-        ctx.restore();
-        requestAnimationFrame(loop);
-      }
-
-      window.addEventListener("keydown", e => {
-        const k = e.key.toLowerCase();
-        if (k === "arrowup" || k === "w") keys.up = true;
-        if (k === "arrowdown" || k === "s") keys.down = true;
-        if (k === "arrowleft" || k === "a") keys.left = true;
-        if (k === "arrowright" || k === "d") keys.right = true;
-        if (e.code === "Space") {
-          keys.fire = true;
-          e.preventDefault();
-        }
-      });
-
-      window.addEventListener("keyup", e => {
-        const k = e.key.toLowerCase();
-        if (k === "arrowup" || k === "w") keys.up = false;
-        if (k === "arrowdown" || k === "s") keys.down = false;
-        if (k === "arrowleft" || k === "a") keys.left = false;
-        if (k === "arrowright" || k === "d") keys.right = false;
-        if (e.code === "Space") keys.fire = false;
-      });
-
-      function moveFromPointer(clientX, clientY) {
-        const r = canvas.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        const x = ((clientX - r.left) / r.width) * canvas.width;
-        const y = ((clientY - r.top) / r.height) * canvas.height;
-        if (mode === "blaster") {
-          ship.x = Math.max(24, Math.min(canvas.width - 24, x));
-          ship.y = Math.max(90, Math.min(canvas.height - 24, y));
-        } else {
-          bar.x = Math.max(8, Math.min(canvas.width - bar.w - 8, x - bar.w / 2));
-        }
-      }
-
-      canvas.addEventListener("mousemove", e => moveFromPointer(e.clientX, e.clientY));
-      canvas.addEventListener("mousedown", e => {
-        keys.fire = true;
-        moveFromPointer(e.clientX, e.clientY);
-      });
-      window.addEventListener("mouseup", () => { keys.fire = false; });
-
-      canvas.addEventListener("touchmove", e => {
-        if (e.touches && e.touches[0]) {
-          keys.fire = true;
-          moveFromPointer(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
-      canvas.addEventListener("touchend", () => { keys.fire = false; });
+      const tabs = document.querySelectorAll(".tab");
+      const unoSec = document.getElementById("tab-uno");
+      const jkSec = document.getElementById("tab-jackaroo");
 
       tabs.forEach(t => {
         t.addEventListener("click", () => {
-          tabs.forEach(btn => btn.classList.toggle("active", btn === t));
-          initGame(t.getAttribute("data-game"));
+          const target = t.getAttribute("data-tab");
+          tabs.forEach(b => b.classList.toggle("active", b === t));
+          unoSec.classList.toggle("hidden", target !== "uno");
+          jkSec.classList.toggle("hidden", target !== "jackaroo");
         });
       });
 
-      restartBtn.addEventListener("click", () => initGame(mode));
-      pauseBtn.addEventListener("click", () => {
-        if (gameOver) return;
-        paused = !paused;
-        statePill.textContent = paused ? "الحالة: متوقف مؤقتاً" : "الحالة: قيد اللعب";
+      // ================= UNO =================
+      const COLORS = ["red", "blue", "green", "yellow"];
+      const COLOR_AR = { red: "أحمر", blue: "أزرق", green: "أخضر", yellow: "أصفر" };
+      const VALUES = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "+2", "SKIP"];
+
+      let deck = [];
+      let pHand = [];
+      let bHand = [];
+      let topCard = null;
+      let activeColor = "red";
+      let playerTurn = true;
+      let unoOver = false;
+
+      const unoTurnEl = document.getElementById("unoTurn");
+      const unoColorEl = document.getElementById("unoColor");
+      const unoBotCountEl = document.getElementById("unoBotCount");
+      const topCardEl = document.getElementById("topCard");
+      const playerHandEl = document.getElementById("playerHand");
+      const unoLogEl = document.getElementById("unoLog");
+      const unoDrawBtn = document.getElementById("unoDrawBtn");
+      const unoNewBtn = document.getElementById("unoNewBtn");
+
+      function buildDeck() {
+        const d = [];
+        for (const c of COLORS) {
+          for (const v of VALUES) {
+            d.push({ color: c, value: v, wild: false });
+            d.push({ color: c, value: v, wild: false });
+          }
+        }
+        for (let i = 0; i < 4; i++) {
+          d.push({ color: "wild", value: "WILD", wild: true });
+        }
+        for (let i = d.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [d[i], d[j]] = [d[j], d[i]];
+        }
+        return d;
+      }
+
+      function drawOne() {
+        if (!deck.length) deck = buildDeck();
+        return deck.pop();
+      }
+
+      function canPlay(card) {
+        if (card.wild) return true;
+        return card.color === activeColor || card.value === topCard.value;
+      }
+
+      function renderUno() {
+        unoTurnEl.textContent = "الدور: " + (unoOver ? "انتهت" : (playerTurn ? "أنت" : "البوت"));
+        unoColorEl.textContent = "اللون الحالي: " + (COLOR_AR[activeColor] || activeColor);
+        unoBotCountEl.textContent = "أوراق البوت: " + bHand.length;
+
+        topCardEl.className = "pile-card c-" + (topCard.wild ? activeColor : topCard.color);
+        topCardEl.textContent = topCard.value;
+
+        playerHandEl.innerHTML = "";
+        pHand.forEach((card, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "uno-play c-" + card.color;
+          btn.innerHTML = `<span>${card.value}</span><small style="font-size:0.7rem;">${card.wild ? "جوكر" : COLOR_AR[card.color]}</small>`;
+          btn.addEventListener("click", () => playPlayerCard(idx));
+          playerHandEl.appendChild(btn);
+        });
+      }
+
+      function checkUnoWin() {
+        if (pHand.length === 0) {
+          unoOver = true;
+          unoLogEl.textContent = "مبروك! خلصت أوراقك وفزت بجولة أونو.";
+          renderUno();
+          return true;
+        }
+        if (bHand.length === 0) {
+          unoOver = true;
+          unoLogEl.textContent = "البوت خلّص أوراقه أولاً. جرّب جولة جديدة!";
+          renderUno();
+          return true;
+        }
+        return false;
+      }
+
+      function applyCardEffect(card, byPlayer) {
+        topCard = card;
+        if (card.wild) {
+          activeColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+        } else {
+          activeColor = card.color;
+        }
+
+        let skipNext = false;
+        if (card.value === "+2") {
+          const targetHand = byPlayer ? bHand : pHand;
+          targetHand.push(drawOne(), drawOne());
+          skipNext = true;
+          unoLogEl.textContent = (byPlayer ? "أنت" : "البوت") + " لعب +2 وسحب الخصم ورقتين وتخطى دوره!";
+        } else if (card.value === "SKIP") {
+          skipNext = true;
+          unoLogEl.textContent = (byPlayer ? "أنت" : "البوت") + " لعب SKIP وتخطى الدور!";
+        } else {
+          unoLogEl.textContent = (byPlayer ? "أنت" : "البوت") + " لعب " + card.value + " (" + COLOR_AR[activeColor] + ")";
+        }
+
+        if (checkUnoWin()) return;
+
+        if (skipNext) {
+          playerTurn = byPlayer;
+        } else {
+          playerTurn = !byPlayer;
+        }
+        renderUno();
+        if (!unoOver && !playerTurn) {
+          setTimeout(botUnoTurn, 650);
+        }
+      }
+
+      function playPlayerCard(index) {
+        if (unoOver || !playerTurn) return;
+        const card = pHand[index];
+        if (!canPlay(card)) {
+          unoLogEl.textContent = "هذه الورقة لا تطابق اللون (" + COLOR_AR[activeColor] + ") ولا القيمة (" + topCard.value + ").";
+          return;
+        }
+        pHand.splice(index, 1);
+        applyCardEffect(card, true);
+      }
+
+      function botUnoTurn() {
+        if (unoOver || playerTurn) return;
+        const idx = bHand.findIndex(canPlay);
+        if (idx !== -1) {
+          const card = bHand.splice(idx, 1)[0];
+          applyCardEffect(card, false);
+        } else {
+          bHand.push(drawOne());
+          unoLogEl.textContent = "البوت لم يجد ورقة مناسبة وسحب ورقة.";
+          playerTurn = true;
+          renderUno();
+        }
+      }
+
+      unoDrawBtn.addEventListener("click", () => {
+        if (unoOver || !playerTurn) return;
+        pHand.push(drawOne());
+        unoLogEl.textContent = "سحبت ورقة جديدة.";
+        playerTurn = false;
+        renderUno();
+        setTimeout(botUnoTurn, 650);
       });
 
-      initGame("blaster");
-      requestAnimationFrame(loop);
+      function startUno() {
+        deck = buildDeck();
+        pHand = Array.from({ length: 7 }, drawOne);
+        bHand = Array.from({ length: 7 }, drawOne);
+        do {
+          topCard = drawOne();
+        } while (topCard.wild);
+        activeColor = topCard.color;
+        playerTurn = true;
+        unoOver = false;
+        unoLogEl.textContent = "بدأت جولة أونو! دورك الآن.";
+        renderUno();
+      }
+
+      unoNewBtn.addEventListener("click", startUno);
+      startUno();
+
+      // ================= JACKAROO BOARD =================
+      const TOTAL_CELLS = 20;
+      const JK_CARDS = [
+        { label: "1 خطوة", steps: 1 },
+        { label: "2 خطوتين", steps: 2 },
+        { label: "3 خطوات", steps: 3 },
+        { label: "4 خطوات", steps: 4 },
+        { label: "5 خطوات", steps: 5 },
+        { label: "6 خطوات", steps: 6 },
+        { label: "تبديل / +2", steps: 2 }
+      ];
+
+      let pPos = 0;
+      let bPos = 0;
+      let jkTurnPlayer = true;
+      let jkOver = false;
+
+      const jkTrackEl = document.getElementById("jkTrack");
+      const jkTurnEl = document.getElementById("jkTurn");
+      const jkCardPillEl = document.getElementById("jkCardPill");
+      const jkPosPillEl = document.getElementById("jkPosPill");
+      const jkPlayBtn = document.getElementById("jkPlayBtn");
+      const jkResetBtn = document.getElementById("jkResetBtn");
+      const jkLogEl = document.getElementById("jkLog");
+
+      function renderJackaroo() {
+        jkTrackEl.innerHTML = "";
+        for (let i = 0; i < TOTAL_CELLS; i++) {
+          const cell = document.createElement("div");
+          cell.className = "cell" + (i === TOTAL_CELLS - 1 ? " home" : "");
+          const tokens = [];
+          if (pPos === i) tokens.push("♔");
+          if (bPos === i) tokens.push("♚");
+          cell.innerHTML = `<div>${i === TOTAL_CELLS - 1 ? "البيت ★" : "خانة " + i}</div><div class="tokens">${tokens.join(" ") || "·"}</div>`;
+          jkTrackEl.appendChild(cell);
+        }
+        jkTurnEl.textContent = "الدور: " + (jkOver ? "انتهت" : (jkTurnPlayer ? "أنت (♔)" : "البوت (♚)"));
+        jkPosPillEl.textContent = `موقعك: ${pPos}/${TOTAL_CELLS - 1} | البوت: ${bPos}/${TOTAL_CELLS - 1}`;
+      }
+
+      function stepJackaroo(isPlayer) {
+        if (jkOver) return;
+        const card = JK_CARDS[Math.floor(Math.random() * JK_CARDS.length)];
+        jkCardPillEl.textContent = "الكرت: " + card.label;
+
+        if (isPlayer) {
+          pPos = Math.min(TOTAL_CELLS - 1, pPos + card.steps);
+          if (pPos > 0 && pPos < TOTAL_CELLS - 1 && pPos === bPos) {
+            bPos = 0;
+            jkLogEl.textContent = "أكلت حجر البوت وأرجعته للبداية! وتقدمت إلى الخانة " + pPos;
+          } else {
+            jkLogEl.textContent = "تقدمت بـ (" + card.label + ") إلى الخانة " + pPos;
+          }
+          if (pPos === TOTAL_CELLS - 1) {
+            jkOver = true;
+            jkLogEl.textContent = "مبروك! وصلت للبيت أولاً وفزت بجولة جاكارو!";
+            renderJackaroo();
+            return;
+          }
+          jkTurnPlayer = false;
+          renderJackaroo();
+          setTimeout(() => stepJackaroo(false), 650);
+        } else {
+          bPos = Math.min(TOTAL_CELLS - 1, bPos + card.steps);
+          if (bPos > 0 && bPos < TOTAL_CELLS - 1 && bPos === pPos) {
+            pPos = 0;
+            jkLogEl.textContent = "البوت أكل حجرك وأرجعك للبداية وتقدم إلى الخانة " + bPos;
+          } else {
+            jkLogEl.textContent = "البوت تقدم بـ (" + card.label + ") إلى الخانة " + bPos;
+          }
+          if (bPos === TOTAL_CELLS - 1) {
+            jkOver = true;
+            jkLogEl.textContent = "البوت وصل للبيت أولاً. جرّب إعادة اللوحة!";
+            renderJackaroo();
+            return;
+          }
+          jkTurnPlayer = true;
+          renderJackaroo();
+        }
+      }
+
+      function resetJackaroo() {
+        pPos = 0;
+        bPos = 0;
+        jkTurnPlayer = true;
+        jkOver = false;
+        jkCardPillEl.textContent = "آخر كرت: —";
+        jkLogEl.textContent = "بدأت جولة جاكارو! اسحب كرتاً للتحرك.";
+        renderJackaroo();
+      }
+
+      jkPlayBtn.addEventListener("click", () => {
+        if (jkTurnPlayer && !jkOver) stepJackaroo(true);
+      });
+      jkResetBtn.addEventListener("click", resetJackaroo);
+      resetJackaroo();
     })();
   </script>
 </body>
