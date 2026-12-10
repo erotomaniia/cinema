@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elt Club — STAY WITH US</title>
+  <title>Elt Hub — STAY WITH US</title>
   <style>
     * {
       box-sizing: border-box;
@@ -68,6 +68,12 @@
       color: #d4af37;
     }
 
+    .quote {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -81,7 +87,7 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       background: #141822;
       color: #f5f5f7;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -103,28 +109,6 @@
       display: none !important;
     }
 
-    .bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: #171c26;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 0.84rem;
-    }
-
-    .pill.gold {
-      color: #d4af37;
-      border-color: rgba(212, 175, 55, 0.45);
-    }
-
     .btn {
       padding: 9px 14px;
       border-radius: 10px;
@@ -141,47 +125,66 @@
       color: #07080a;
     }
 
-    .cards-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 10px 0 16px;
-      min-height: 104px;
-    }
-
-    .playing-card {
-      width: 72px;
-      height: 102px;
-      border-radius: 10px;
-      background: #f5f5f7;
-      color: #0b0d12;
-      border: 2px solid #d4af37;
+    .poll-grid {
       display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      font-weight: 800;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
     }
 
-    .q-box {
-      padding: 16px;
+    .poll-opt {
+      padding: 14px;
       border-radius: 12px;
       background: #151923;
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timer-display {
+      font-size: 3rem;
+      font-weight: 800;
+      text-align: center;
+      color: #d4af37;
+      padding: 24px 12px;
+      border-radius: 14px;
+      background: #151923;
+      border: 1px solid rgba(212, 175, 55, 0.28);
       margin-bottom: 14px;
-      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topic-box {
+      padding: 20px;
+      border-radius: 14px;
+      background: #151923;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      font-size: 1.15rem;
       font-weight: 700;
-    }
-
-    .opts {
+      text-align: center;
+      margin-bottom: 14px;
+      min-height: 110px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
+      place-items: center;
     }
 
-    .log {
-      margin-top: 12px;
-      font-size: 0.85rem;
-      color: #9ca3af;
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #151923;
+      color: #fff;
+      font-size: 0.88rem;
     }
   </style>
 </head>
@@ -191,225 +194,159 @@
       <div class="brand">
         <div class="badge">Elt</div>
         <div>
-          <div class="title">Elt Club</div>
+          <div class="title">Elt Hub</div>
           <div class="sub">STAY WITH US</div>
+          <div class="quote">Cold water feels warm when your hands are freezing.</div>
         </div>
       </div>
     </header>
 
     <nav class="tabs">
-      <button class="tab active" data-tab="bj" type="button">1. Elt 21 (بلاك جاك)</button>
-      <button class="tab" data-tab="trivia" type="button">2. Elt Trivia (أسئلة سريعة)</button>
+      <button class="tab active" data-tab="poll" type="button">1. تصويت سريع للروم</button>
+      <button class="tab" data-tab="timer" type="button">2. مؤقت الجلسة</button>
+      <button class="tab" data-tab="topics" type="button">3. بطاقات سوالف ونقاش</button>
     </nav>
 
-    <!-- BLACKJACK -->
-    <section id="tab-bj" class="card">
-      <div class="bar">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <span id="bjPoints" class="pill gold">رصيدك: 100</span>
-          <span id="bjPlayerSum" class="pill">مجموعك: 0</span>
-          <span id="bjDealerSum" class="pill">الموزع: ?</span>
+    <!-- 1. POLL -->
+    <section id="tab-poll" class="card">
+      <div class="row" style="margin-bottom:10px;">
+        <input id="pollQuestionInput" class="input" type="text" value="وش نسوي الحين في الروم؟" />
+        <button id="resetVotesBtn" class="btn" type="button">تصفير الأصوات</button>
+      </div>
+      <div id="pollQuestionShow" style="font-weight:700;font-size:1.05rem;color:#d4af37;">وش نسوي الحين في الروم؟</div>
+
+      <div class="poll-grid">
+        <div class="poll-opt">
+          <div style="font-weight:700;">خيار أ</div>
+          <div id="v0" style="color:#9ca3af;font-size:0.88rem;">الأصوات: 0</div>
+          <button id="b0" class="btn light" type="button">+1 صوت لـ أ</button>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="hitBtn" class="btn light" type="button">اسحب كرت (Hit)</button>
-          <button id="standBtn" class="btn" type="button">توقف (Stand)</button>
-          <button id="dealBtn" class="btn" type="button">جولة جديدة</button>
+        <div class="poll-opt">
+          <div style="font-weight:700;">خيار ب</div>
+          <div id="v1" style="color:#9ca3af;font-size:0.88rem;">الأصوات: 0</div>
+          <button id="b1" class="btn light" type="button">+1 صوت لـ ب</button>
+        </div>
+        <div class="poll-opt">
+          <div style="font-weight:700;">خيار ج</div>
+          <div id="v2" style="color:#9ca3af;font-size:0.88rem;">الأصوات: 0</div>
+          <button id="b2" class="btn light" type="button">+1 صوت لـ ج</button>
         </div>
       </div>
-
-      <div style="font-size:0.84rem;color:#9ca3af;">أوراق الموزع:</div>
-      <div id="dealerCards" class="cards-row"></div>
-
-      <div style="font-size:0.84rem;color:#9ca3af;">أوراقك:</div>
-      <div id="playerCards" class="cards-row"></div>
-
-      <div id="bjLog" class="log">حاول الوصول لـ 21 أو أقرب رقم لها بدون تجاوز 21.</div>
     </section>
 
-    <!-- TRIVIA -->
-    <section id="tab-trivia" class="card hidden">
-      <div class="bar">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <span id="trScore" class="pill gold">نقاط الأسئلة: 0</span>
-          <span id="trIndex" class="pill">السؤال: 1 / 5</span>
-        </div>
-        <button id="trNextBtn" class="btn light" type="button">السؤال التالي</button>
+    <!-- 2. TIMER -->
+    <section id="tab-timer" class="card hidden">
+      <div id="timerClock" class="timer-display">15:00</div>
+      <div class="row">
+        <button id="startTimerBtn" class="btn light" type="button">بدء / إيقاف</button>
+        <button id="set15Btn" class="btn" type="button">15 دقيقة</button>
+        <button id="set25Btn" class="btn" type="button">25 دقيقة</button>
+        <button id="resetTimerBtn" class="btn" type="button">إعادة ضبط</button>
       </div>
+    </section>
 
-      <div id="qText" class="q-box"></div>
-      <div id="qOpts" class="opts"></div>
-      <div id="trLog" class="log">اختر الإجابة الصحيحة.</div>
+    <!-- 3. TOPICS -->
+    <section id="tab-topics" class="card hidden">
+      <div id="topicOut" class="topic-box">اضغط "موضوع جديد" لفتح فكرة نقاش أو سؤال للروم</div>
+      <div class="row">
+        <button id="newTopicBtn" class="btn light" type="button">موضوع جديد</button>
+      </div>
     </section>
   </div>
 
   <script>
     (function () {
       const tabs = document.querySelectorAll(".tab");
-      const bjSec = document.getElementById("tab-bj");
-      const trSec = document.getElementById("tab-trivia");
+      const secs = {
+        poll: document.getElementById("tab-poll"),
+        timer: document.getElementById("tab-timer"),
+        topics: document.getElementById("tab-topics")
+      };
 
       tabs.forEach(t => {
         t.addEventListener("click", () => {
-          const target = t.getAttribute("data-tab");
+          const k = t.getAttribute("data-tab");
           tabs.forEach(b => b.classList.toggle("active", b === t));
-          bjSec.classList.toggle("hidden", target !== "bj");
-          trSec.classList.toggle("hidden", target !== "trivia");
+          Object.keys(secs).forEach(key => secs[key].classList.toggle("hidden", key !== k));
         });
       });
 
-      // BLACKJACK
-      const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
-      let points = 100;
-      let pCards = [];
-      let dCards = [];
-      let roundOver = false;
+      // Poll
+      const votes = [0, 0, 0];
+      const qInput = document.getElementById("pollQuestionInput");
+      const qShow = document.getElementById("pollQuestionShow");
+      const vEls = [document.getElementById("v0"), document.getElementById("v1"), document.getElementById("v2")];
+      const bEls = [document.getElementById("b0"), document.getElementById("b1"), document.getElementById("b2")];
+      const resetVotesBtn = document.getElementById("resetVotesBtn");
 
-      const bjPointsEl = document.getElementById("bjPoints");
-      const bjPlayerSumEl = document.getElementById("bjPlayerSum");
-      const bjDealerSumEl = document.getElementById("bjDealerSum");
-      const dealerCardsEl = document.getElementById("dealerCards");
-      const playerCardsEl = document.getElementById("playerCards");
-      const bjLogEl = document.getElementById("bjLog");
-      const hitBtn = document.getElementById("hitBtn");
-      const standBtn = document.getElementById("standBtn");
-      const dealBtn = document.getElementById("dealBtn");
+      function renderVotes() {
+        qShow.textContent = qInput.value.trim() || "تصويت الروم";
+        votes.forEach((v, i) => { vEls[i].textContent = "الأصوات: " + v; });
+      }
+      qInput.addEventListener("input", renderVotes);
+      bEls.forEach((b, i) => b.addEventListener("click", () => { votes[i]++; renderVotes(); }));
+      resetVotesBtn.addEventListener("click", () => { votes[0] = votes[1] = votes[2] = 0; renderVotes(); });
 
-      function randCard() {
-        return RANKS[Math.floor(Math.random() * RANKS.length)];
+      // Timer
+      let baseSec = 15 * 60;
+      let remSec = baseSec;
+      let running = false;
+      let iv = null;
+      const clockEl = document.getElementById("timerClock");
+
+      function renderClock() {
+        const m = String(Math.floor(remSec / 60)).padStart(2, "0");
+        const s = String(remSec % 60).padStart(2, "0");
+        clockEl.textContent = `${m}:${s}`;
       }
 
-      function handValue(arr) {
-        let sum = 0;
-        let aces = 0;
-        for (const r of arr) {
-          if (r === "A") { sum += 11; aces++; }
-          else if (["K", "Q", "J"].includes(r)) sum += 10;
-          else sum += Number(r);
-        }
-        while (sum > 21 && aces > 0) {
-          sum -= 10;
-          aces--;
-        }
-        return sum;
+      function setPreset(mins) {
+        clearInterval(iv);
+        running = false;
+        baseSec = mins * 60;
+        remSec = baseSec;
+        renderClock();
       }
 
-      function renderBj(revealDealer) {
-        bjPointsEl.textContent = "رصيدك: " + points;
-        const pSum = handValue(pCards);
-        const dSum = handValue(dCards);
-        bjPlayerSumEl.textContent = "مجموعك: " + pSum;
-        bjDealerSumEl.textContent = "الموزع: " + (revealDealer ? dSum : "?");
-
-        playerCardsEl.innerHTML = pCards.map(r => `<div class="playing-card">${r}</div>`).join("");
-        dealerCardsEl.innerHTML = dCards.map((r, idx) => {
-          const face = (!revealDealer && idx === 1) ? "🂠" : r;
-          return `<div class="playing-card">${face}</div>`;
-        }).join("");
-      }
-
-      function startDeal() {
-        if (points <= 0) points = 100;
-        pCards = [randCard(), randCard()];
-        dCards = [randCard(), randCard()];
-        roundOver = false;
-        bjLogEl.textContent = "دورك: اسحب كرتاً أو توقف.";
-        renderBj(false);
-      }
-
-      function finishStand() {
-        if (roundOver) return;
-        roundOver = true;
-        while (handValue(dCards) < 17) {
-          dCards.push(randCard());
+      document.getElementById("startTimerBtn").addEventListener("click", () => {
+        if (running) {
+          clearInterval(iv);
+          running = false;
+          return;
         }
-        const pSum = handValue(pCards);
-        const dSum = handValue(dCards);
-        renderBj(true);
-
-        if (dSum > 21 || pSum > dSum) {
-          points += 20;
-          bjLogEl.textContent = `فزت! (${pSum} ضد ${dSum}) +20 نقطة.`;
-        } else if (pSum < dSum) {
-          points = Math.max(0, points - 20);
-          bjLogEl.textContent = `خسرت الجولة (${pSum} ضد ${dSum}) -20 نقطة.`;
-        } else {
-          bjLogEl.textContent = `تعادل (${pSum} ضد ${dSum}).`;
-        }
-        bjPointsEl.textContent = "رصيدك: " + points;
-      }
-
-      hitBtn.addEventListener("click", () => {
-        if (roundOver) return;
-        pCards.push(randCard());
-        const pSum = handValue(pCards);
-        renderBj(false);
-        if (pSum > 21) {
-          roundOver = true;
-          points = Math.max(0, points - 20);
-          renderBj(true);
-          bjLogEl.textContent = `تجاوزت 21 (${pSum})! خسرت الجولة.`;
-        }
+        running = true;
+        iv = setInterval(() => {
+          if (remSec > 0) {
+            remSec--;
+            renderClock();
+          } else {
+            clearInterval(iv);
+            running = false;
+          }
+        }, 1000);
       });
 
-      standBtn.addEventListener("click", finishStand);
-      dealBtn.addEventListener("click", startDeal);
-      startDeal();
+      document.getElementById("set15Btn").addEventListener("click", () => setPreset(15));
+      document.getElementById("set25Btn").addEventListener("click", () => setPreset(25));
+      document.getElementById("resetTimerBtn").addEventListener("click", () => {
+        clearInterval(iv);
+        running = false;
+        remSec = baseSec;
+        renderClock();
+      });
 
-      // TRIVIA
-      const QUESTIONS = [
-        { q: "ما هو أسرع كوكب في المجموعة الشمسية دوراناً حول الشمس؟", opts: ["عطارد", "الزهرة", "المريخ"], ans: 0 },
-        { q: "كم عدد مربعات رقعة الشطرنج القياسية؟", opts: ["48 مربعاً", "64 مربعاً", "80 مربعاً"], ans: 1 },
-        { q: "أي عنصر كيميائي رمزه (O)؟", opts: ["الذهب", "الأكسجين", "الفضة"], ans: 1 },
-        { q: "ما عاصمة المملكة المتحدة؟", opts: ["مانشستر", "لندن", "إدنبرة"], ans: 1 },
-        { q: "كم يساوي ناتج 12 × 8؟", opts: ["86", "96", "104"], ans: 1 }
+      // Topics
+      const TOPICS = [
+        "وش أكثر قرار غيّر روتينك أو يومك مؤخراً؟",
+        "لو تقدر تضيف ميزة واحدة لأي تطبيق تستخدمه يومياً، وش بتكون؟",
+        "أفضل فيلم أو مسلسل أو مقطع شفته الفترة الماضية وليش عجبك؟",
+        "وش الشيء اللي يهدّي جوك بسرعة بعد يوم طويل؟",
+        "لو بنسوي فكرة جديدة في السيرفر الأسبوع الجاي، وش تقترح؟"
       ];
-
-      let qIdx = 0;
-      let trScore = 0;
-      let answered = false;
-
-      const trScoreEl = document.getElementById("trScore");
-      const trIndexEl = document.getElementById("trIndex");
-      const qTextEl = document.getElementById("qText");
-      const qOptsEl = document.getElementById("qOpts");
-      const trLogEl = document.getElementById("trLog");
-      const trNextBtn = document.getElementById("trNextBtn");
-
-      function renderQuestion() {
-        answered = false;
-        const item = QUESTIONS[qIdx];
-        trIndexEl.textContent = `السؤال: ${qIdx + 1} / ${QUESTIONS.length}`;
-        trScoreEl.textContent = "نقاط الأسئلة: " + trScore;
-        qTextEl.textContent = item.q;
-        qOptsEl.innerHTML = "";
-        trLogEl.textContent = "اختر إجابة واحدة.";
-
-        item.opts.forEach((opt, i) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "btn";
-          btn.textContent = opt;
-          btn.addEventListener("click", () => {
-            if (answered) return;
-            answered = true;
-            if (i === item.ans) {
-              trScore += 10;
-              trScoreEl.textContent = "نقاط الأسئلة: " + trScore;
-              trLogEl.textContent = "إجابة صحيحة! +10 نقاط.";
-            } else {
-              trLogEl.textContent = "إجابة خاطئة؛ الصح هو: " + item.opts[item.ans];
-            }
-          });
-          qOptsEl.appendChild(btn);
-        });
-      }
-
-      trNextBtn.addEventListener("click", () => {
-        qIdx = (qIdx + 1) % QUESTIONS.length;
-        renderQuestion();
+      const topicOut = document.getElementById("topicOut");
+      document.getElementById("newTopicBtn").addEventListener("click", () => {
+        topicOut.textContent = TOPICS[Math.floor(Math.random() * TOPICS.length)];
       });
-
-      renderQuestion();
     })();
   </script>
 </body>
