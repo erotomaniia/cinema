@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>chryseous</title>
+  <title>chryseous — Stage</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,8 +14,7 @@
     :root {
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.35);
-      --panel: rgba(12, 15, 22, 0.82);
-      --panel-solid: #10141d;
+      --panel: rgba(12, 15, 22, 0.85);
       --border: rgba(255, 255, 255, 0.14);
       --text: #f5f5f7;
       --muted: #b4bccb;
@@ -28,7 +27,7 @@
       padding: 20px;
       background-color: #06070a;
       background-image:
-        linear-gradient(180deg, rgba(6, 7, 10, 0.76) 0%, rgba(6, 7, 10, 0.90) 100%),
+        linear-gradient(180deg, rgba(6, 7, 10, 0.78) 0%, rgba(6, 7, 10, 0.92) 100%),
         url("https://cdn.discordapp.com/banners/1172824710887768084/71f5962ffb086e1f9fa9de9cf9b834e9.webp?size=1024");
       background-size: cover;
       background-position: center;
@@ -48,15 +47,13 @@
       justify-content: space-between;
       gap: 16px;
       background:
-        linear-gradient(135deg, rgba(212, 175, 55, 0.10), rgba(14, 18, 27, 0.88)),
+        linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(14, 18, 27, 0.90)),
         url("https://cdn.discordapp.com/banners/1172824710887768084/71f5962ffb086e1f9fa9de9cf9b834e9.webp?size=1024") center / cover no-repeat;
       border: 1px solid var(--gold-soft);
       border-radius: 22px;
       padding: 18px 22px;
       margin-bottom: 16px;
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.65),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
       overflow: hidden;
     }
 
@@ -64,7 +61,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(7, 9, 13, 0.86) 0%, rgba(7, 9, 13, 0.65) 55%, rgba(7, 9, 13, 0.86) 100%);
+      background: linear-gradient(90deg, rgba(7, 9, 13, 0.88) 0%, rgba(7, 9, 13, 0.65) 55%, rgba(7, 9, 13, 0.88) 100%);
       pointer-events: none;
     }
 
@@ -90,27 +87,10 @@
       box-shadow: 0 0 22px rgba(212, 175, 55, 0.28);
     }
 
-    .server-fallback {
-      width: 62px;
-      height: 62px;
-      border-radius: 18px;
-      border: 2px solid var(--gold);
-      background: #141822;
-      display: none;
-      place-items: center;
-      font-family: Georgia, serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--gold);
-      flex-shrink: 0;
-    }
-
     .title {
       font-family: Georgia, serif;
       font-size: 1.65rem;
       font-weight: 700;
-      letter-spacing: 0.6px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
     }
 
     .sub {
@@ -121,10 +101,10 @@
       font-weight: 700;
     }
 
-    .tag-pill {
+    .role-badge {
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(10, 13, 19, 0.82);
+      background: rgba(10, 13, 19, 0.85);
       border: 1px solid var(--gold-soft);
       color: var(--gold);
       font-size: 0.78rem;
@@ -138,9 +118,7 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 18px;
-      box-shadow:
-        0 20px 45px rgba(0, 0, 0, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
     }
 
     .bar {
@@ -148,6 +126,7 @@
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
+      align-items: center;
     }
 
     .input {
@@ -159,13 +138,11 @@
       background: rgba(9, 12, 18, 0.9);
       color: #fff;
       font-size: 0.88rem;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .input:focus {
       outline: none;
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
     }
 
     .btn {
@@ -180,11 +157,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
 
     .btn:hover {
-      transform: translateY(-1px);
       border-color: var(--gold);
     }
 
@@ -194,6 +169,30 @@
       border-color: var(--gold);
     }
 
+    .viewer-audio-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      background: rgba(9, 12, 18, 0.85);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .viewer-audio-box label {
+      font-size: 0.84rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .viewer-audio-box input[type="range"] {
+      width: 160px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
     .frame-box {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -201,9 +200,6 @@
       overflow: hidden;
       background: #040508;
       border: 1.5px solid var(--gold-soft);
-      box-shadow:
-        0 16px 38px rgba(0, 0, 0, 0.75),
-        inset 0 0 28px rgba(0, 0, 0, 0.85);
       position: relative;
     }
 
@@ -251,26 +247,18 @@
       display: none !important;
     }
 
-    .footer-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
     .status-line {
+      margin-top: 12px;
       font-size: 0.84rem;
       color: var(--gold);
       font-weight: 600;
     }
 
     .hint {
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 0.8rem;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.55;
     }
   </style>
 </head>
@@ -286,29 +274,37 @@
           src="https://cdn.discordapp.com/icons/1172824710887768084/deb0d0f2dba8577dce2dc5498f70eb92.webp?size=1024"
           alt="chryseous"
         />
-        <div id="serverFallback" class="server-fallback">CHR</div>
         <div>
           <div class="title">chryseous</div>
           <div class="sub">CHRYSEOUS STAGE</div>
         </div>
       </div>
-      <div class="tag-pill">DISCORD ACTIVITY • THEME EDITION</div>
+      <div id="roleBadge" class="role-badge">وضع: المضيف (Host)</div>
     </header>
 
     <section class="card">
-      <div class="bar">
+      <!-- تحكم المضيف فقط -->
+      <div id="hostControls" class="bar">
         <input
           id="ytInput"
           class="input"
           type="text"
-          placeholder="الصق رابط يوتيوب أو كود المقطع أو رابط فيديو مباشر (.mp4 / .webm)..."
+          placeholder="الصق رابط يوتيوب أو رابط فيديو مباشر (.mp4 / .webm)..."
         />
-        <button id="loadBtn" class="btn gold" type="button">تشغيل المقطع</button>
-        <button id="domainModeBtn" class="btn" type="button">وضع: youtube.com</button>
+        <button id="loadBtn" class="btn gold" type="button">تشغيل للجميع</button>
+        <button id="copyViewerLinkBtn" class="btn" type="button">نسخ رابط المشاهدين</button>
+        <button id="toggleRoleDemoBtn" class="btn" type="button">معاينة وضع المشاهد</button>
         <button id="expandBtn" class="btn" type="button">توسيع الشاشة</button>
-        <button id="copyUrlBtn" class="btn" type="button">نسخ الرابط</button>
-        <label class="btn" for="localFileInput">ملف محلي</label>
-        <input id="localFileInput" class="hidden" type="file" accept="video/mp4,video/webm,video/ogg" />
+      </div>
+
+      <!-- تحكم المشاهد بالصوت فقط (بدون تغيير المقطع) -->
+      <div id="viewerControls" class="viewer-audio-box">
+        <label for="viewerVolume">تحكم الصوت الخاص بك:</label>
+        <input id="viewerVolume" type="range" min="0" max="100" value="80" />
+        <span id="volumeLabel">80%</span>
+        <button id="muteBtn" class="btn" type="button">كتم الصوت</button>
+        <button id="viewerExpandBtn" class="btn" type="button">توسيع الشاشة</button>
+        <button id="backToHostBtn" class="btn hidden" type="button">العودة لوضع المضيف</button>
       </div>
 
       <div id="frameBox" class="frame-box">
@@ -322,40 +318,62 @@
         <video id="directVideo" class="hidden" controls playsinline></video>
       </div>
 
-      <div class="footer-row">
-        <div id="statusLine" class="status-line">المقطع الحالي: https://www.youtube.com/watch?v=aqz-KE-bpKQ</div>
-      </div>
-
+      <div id="statusLine" class="status-line">المقطع الحالي: https://www.youtube.com/watch?v=aqz-KE-bpKQ</div>
       <p class="hint">
-        إذا ظهر الإطار أسود داخل <strong>Discord Activity</strong> على كل مقاطع يوتيوب، فهذا يعني أن بيئة النشاط في ديسكورد تقيّد تحميل مشغّل يوتيوب الخارجي ما لم يُضاف نطاق يوتيوب في إعدادات التطبيق أو يُشغّل فيديو مباشر/محلي.
+        المشاهد لا يملك صلاحية تغيير المقطع، ويمكنه فقط تقليل الصوت أو كتمه من عنده. وللمزامنة الحقيقية عبر الإنترنت بين الأجهزة المختلفة، اربط قاعدة بيانات <strong>Firebase Realtime Database</strong> في إعدادات السكربت بالأسفل.
       </p>
     </section>
   </div>
 
   <script>
     (function () {
-      const serverLogo = document.getElementById("serverLogo");
-      const serverFallback = document.getElementById("serverFallback");
+      // ضع رابط قاعدة بيانات Firebase Realtime Database هنا لتفعيل البث اللحظي بين الأجهزة
+      // مثال: "https://your-project-default-rtdb.firebaseio.com"
+      const FIREBASE_DB_URL = "";
+
+      const params = new URLSearchParams(window.location.search);
+      const isViewerParam = params.get("role") === "viewer" || window.location.hash === "#viewer";
+      let isHost = !isViewerParam;
+
+      const roleBadge = document.getElementById("roleBadge");
+      const hostControls = document.getElementById("hostControls");
+      const viewerControls = document.getElementById("viewerControls");
+      const backToHostBtn = document.getElementById("backToHostBtn");
+      const toggleRoleDemoBtn = document.getElementById("toggleRoleDemoBtn");
+
       const ytInput = document.getElementById("ytInput");
       const loadBtn = document.getElementById("loadBtn");
-      const domainModeBtn = document.getElementById("domainModeBtn");
+      const copyViewerLinkBtn = document.getElementById("copyViewerLinkBtn");
       const expandBtn = document.getElementById("expandBtn");
+      const viewerExpandBtn = document.getElementById("viewerExpandBtn");
       const exitExpandBtn = document.getElementById("exitExpandBtn");
-      const copyUrlBtn = document.getElementById("copyUrlBtn");
-      const localFileInput = document.getElementById("localFileInput");
       const frameBox = document.getElementById("frameBox");
       const ytFrame = document.getElementById("ytFrame");
       const directVideo = document.getElementById("directVideo");
+      const viewerVolume = document.getElementById("viewerVolume");
+      const volumeLabel = document.getElementById("volumeLabel");
+      const muteBtn = document.getElementById("muteBtn");
       const statusLine = document.getElementById("statusLine");
 
-      let useNoCookie = false;
-      let currentId = "aqz-KE-bpKQ";
-      let currentWatchUrl = "https://www.youtube.com/watch?v=aqz-KE-bpKQ";
-      let localObjectUrl = null;
+      let currentMedia = { type: "youtube", value: "aqz-KE-bpKQ" };
+      let isMuted = false;
 
-      serverLogo.addEventListener("error", () => {
-        serverLogo.style.display = "none";
-        serverFallback.style.display = "grid";
+      function applyRoleUI() {
+        roleBadge.textContent = isHost ? "وضع: المضيف (Host)" : "وضع: مشاهد (صوت فقط)";
+        hostControls.classList.toggle("hidden", !isHost);
+        if (!isViewerParam) {
+          backToHostBtn.classList.toggle("hidden", isHost);
+        }
+      }
+
+      toggleRoleDemoBtn.addEventListener("click", () => {
+        isHost = false;
+        applyRoleUI();
+      });
+
+      backToHostBtn.addEventListener("click", () => {
+        isHost = true;
+        applyRoleUI();
       });
 
       function setExpanded(flag) {
@@ -364,66 +382,89 @@
       }
 
       expandBtn.addEventListener("click", () => setExpanded(true));
+      viewerExpandBtn.addEventListener("click", () => setExpanded(true));
       exitExpandBtn.addEventListener("click", () => setExpanded(false));
 
       function extractYouTubeId(raw) {
         const text = String(raw || "").trim();
         if (!text) return null;
         if (/^[a-zA-Z0-9_-]{11}$/.test(text)) return text;
-
-        const urlMatch = text.match(/https?:\/\/[^\s"'<>]+/i);
-        const target = urlMatch ? urlMatch[0] : text;
-
-        try {
-          const u = new URL(target);
-          const host = u.hostname.replace(/^www\./, "").toLowerCase();
-
-          if (host === "youtu.be") {
-            const seg = u.pathname.split("/").filter(Boolean)[0];
-            if (seg && /^[a-zA-Z0-9_-]{11}$/.test(seg)) return seg;
-          }
-
-          if (host.endsWith("youtube.com") || host === "youtube-nocookie.com") {
-            const vParam = u.searchParams.get("v");
-            if (vParam && /^[a-zA-Z0-9_-]{11}$/.test(vParam)) return vParam;
-
-            const parts = u.pathname.split("/").filter(Boolean);
-            if (parts.length >= 2 && ["embed", "shorts", "live", "v"].includes(parts[0])) {
-              if (/^[a-zA-Z0-9_-]{11}$/.test(parts[1])) return parts[1];
-            }
-          }
-        } catch (e) {}
-
-        const fallback = target.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/|\/live\/|\/v\/)([a-zA-Z0-9_-]{11})/);
-        return fallback ? fallback[1] : null;
+        const m = text.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/|\/live\/|\/v\/)([a-zA-Z0-9_-]{11})/);
+        return m ? m[1] : null;
       }
 
-      function renderYouTubeFrame(id) {
-        currentId = id;
-        currentWatchUrl = `https://www.youtube.com/watch?v=${id}`;
-        const host = useNoCookie ? "https://www.youtube-nocookie.com" : "https://www.youtube.com";
-        directVideo.pause();
-        directVideo.classList.add("hidden");
-        ytFrame.classList.remove("hidden");
-        ytFrame.src = `${host}/embed/${id}?autoplay=1&rel=0&playsinline=1`;
-        statusLine.textContent = `المقطع الحالي: ${currentWatchUrl}`;
+      function applyAudioLevel() {
+        const vol = isMuted ? 0 : Number(viewerVolume.value) / 100;
+        directVideo.volume = Math.max(0, Math.min(1, vol));
+        directVideo.muted = isMuted || vol === 0;
+        volumeLabel.textContent = isMuted ? "مكتوم" : `${viewerVolume.value}%`;
+        muteBtn.textContent = isMuted ? "إلغاء الكتم" : "كتم الصوت";
       }
 
-      function playMedia(rawInput) {
-        const raw = String(rawInput || "").trim();
-        if (!raw) {
-          statusLine.textContent = "الصق رابط المقطع أو الكود أولاً.";
-          return;
-        }
+      viewerVolume.addEventListener("input", () => {
+        isMuted = false;
+        applyAudioLevel();
+      });
 
-        if (/^https?:\/\/.+\.(mp4|webm|ogg)(\?.*)?$/i.test(raw)) {
+      muteBtn.addEventListener("click", () => {
+        isMuted = !isMuted;
+        applyAudioLevel();
+      });
+
+      function renderMedia(media) {
+        if (!media || !media.value) return;
+        currentMedia = media;
+
+        if (media.type === "direct") {
           ytFrame.classList.add("hidden");
           ytFrame.src = "about:blank";
           directVideo.classList.remove("hidden");
-          directVideo.src = raw;
+          directVideo.src = media.value;
+          applyAudioLevel();
           directVideo.play().catch(() => {});
-          currentWatchUrl = raw;
-          statusLine.textContent = `ملف الفيديو المباشر: ${raw}`;
+          statusLine.textContent = `المقطع الحالي (مباشر): ${media.value}`;
+          return;
+        }
+
+        directVideo.pause();
+        directVideo.classList.add("hidden");
+        ytFrame.classList.remove("hidden");
+        ytFrame.src = `https://www.youtube.com/embed/${media.value}?autoplay=1&rel=0&playsinline=1`;
+        statusLine.textContent = `المقطع الحالي: https://www.youtube.com/watch?v=${media.value}`;
+      }
+
+      async function publishToFirebase(media) {
+        if (!FIREBASE_DB_URL) return;
+        try {
+          await fetch(`${FIREBASE_DB_URL.replace(/\/$/, "")}/chryseous_stage.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...media, updatedAt: Date.now() })
+          });
+        } catch (e) {}
+      }
+
+      async function pollFirebase() {
+        if (!FIREBASE_DB_URL || isHost) return;
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL.replace(/\/$/, "")}/chryseous_stage.json`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.value && (data.value !== currentMedia.value || data.type !== currentMedia.type)) {
+            renderMedia({ type: data.type, value: data.value });
+          }
+        } catch (e) {}
+      }
+
+      function handleHostPlay() {
+        if (!isHost) return;
+        const raw = String(ytInput.value || "").trim();
+        if (!raw) return;
+
+        if (/^https?:\/\/.+\.(mp4|webm|ogg)(\?.*)?$/i.test(raw)) {
+          const media = { type: "direct", value: raw };
+          renderMedia(media);
+          publishToFirebase(media);
           return;
         }
 
@@ -433,55 +474,32 @@
           return;
         }
 
-        renderYouTubeFrame(id);
+        const media = { type: "youtube", value: id };
+        renderMedia(media);
+        publishToFirebase(media);
       }
 
-      domainModeBtn.addEventListener("click", () => {
-        useNoCookie = !useNoCookie;
-        domainModeBtn.textContent = useNoCookie ? "وضع: nocookie" : "وضع: youtube.com";
-        if (currentId) renderYouTubeFrame(currentId);
-      });
-
-      localFileInput.addEventListener("change", () => {
-        const file = localFileInput.files && localFileInput.files[0];
-        if (!file) return;
-        if (localObjectUrl) URL.revokeObjectURL(localObjectUrl);
-        localObjectUrl = URL.createObjectURL(file);
-        ytFrame.classList.add("hidden");
-        ytFrame.src = "about:blank";
-        directVideo.classList.remove("hidden");
-        directVideo.src = localObjectUrl;
-        directVideo.play().catch(() => {});
-        currentWatchUrl = file.name;
-        statusLine.textContent = `تشغيل ملف محلي: ${file.name}`;
-      });
-
-      copyUrlBtn.addEventListener("click", async () => {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(currentWatchUrl);
-            statusLine.textContent = `تم نسخ الرابط: ${currentWatchUrl}`;
-            return;
-          }
-        } catch (e) {}
-
-        const temp = document.createElement("input");
-        temp.value = currentWatchUrl;
-        document.body.appendChild(temp);
-        temp.select();
-        try {
-          document.execCommand("copy");
-          statusLine.textContent = `تم نسخ الرابط: ${currentWatchUrl}`;
-        } catch (err) {
-          statusLine.textContent = `انسخ الرابط: ${currentWatchUrl}`;
-        }
-        document.body.removeChild(temp);
-      });
-
-      loadBtn.addEventListener("click", () => playMedia(ytInput.value));
+      loadBtn.addEventListener("click", handleHostPlay);
       ytInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") playMedia(ytInput.value);
+        if (e.key === "Enter") handleHostPlay();
       });
+
+      copyViewerLinkBtn.addEventListener("click", async () => {
+        const viewerUrl = `${window.location.origin}${window.location.pathname}?role=viewer`;
+        try {
+          await navigator.clipboard.writeText(viewerUrl);
+          statusLine.textContent = `تم نسخ رابط المشاهدين: ${viewerUrl}`;
+        } catch (e) {
+          statusLine.textContent = `انسخ رابط المشاهدين: ${viewerUrl}`;
+        }
+      });
+
+      applyRoleUI();
+      applyAudioLevel();
+      if (FIREBASE_DB_URL && !isHost) {
+        pollFirebase();
+        setInterval(pollFirebase, 2500);
+      }
     })();
   </script>
 </body>
