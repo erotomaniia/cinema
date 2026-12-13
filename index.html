@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>chryseous Stage</title>
+  <title>chryseous</title>
   <style>
     * {
       box-sizing: border-box;
@@ -11,30 +11,66 @@
       padding: 0;
     }
 
+    :root {
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.35);
+      --panel: rgba(12, 15, 22, 0.82);
+      --panel-solid: #10141d;
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f5f5f7;
+      --muted: #b4bccb;
+    }
+
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: #07080a;
-      color: #f5f5f7;
+      color: var(--text);
       min-height: 100vh;
-      padding: 16px;
+      padding: 20px;
+      background-color: #06070a;
+      background-image:
+        linear-gradient(180deg, rgba(6, 7, 10, 0.76) 0%, rgba(6, 7, 10, 0.90) 100%),
+        url("https://cdn.discordapp.com/banners/1172824710887768084/71f5962ffb086e1f9fa9de9cf9b834e9.webp?size=1024");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
 
     .wrap {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
     }
 
     .hero {
+      position: relative;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      background: #10131a;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 14px 20px;
-      margin-bottom: 14px;
+      gap: 16px;
+      background:
+        linear-gradient(135deg, rgba(212, 175, 55, 0.10), rgba(14, 18, 27, 0.88)),
+        url("https://cdn.discordapp.com/banners/1172824710887768084/71f5962ffb086e1f9fa9de9cf9b834e9.webp?size=1024") center / cover no-repeat;
+      border: 1px solid var(--gold-soft);
+      border-radius: 22px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(7, 9, 13, 0.86) 0%, rgba(7, 9, 13, 0.65) 55%, rgba(7, 9, 13, 0.86) 100%);
+      pointer-events: none;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
     }
 
     .brand {
@@ -44,106 +80,130 @@
     }
 
     .server-logo {
-      width: 58px;
-      height: 58px;
-      border-radius: 14px;
-      border: 2px solid #d4af37;
-      background: #181c26;
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      border: 2px solid var(--gold);
+      background: #141822;
       object-fit: cover;
       flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.28);
     }
 
     .server-fallback {
-      width: 58px;
-      height: 58px;
-      border-radius: 14px;
-      border: 2px solid #d4af37;
-      background: #181c26;
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      border: 2px solid var(--gold);
+      background: #141822;
       display: none;
       place-items: center;
       font-family: Georgia, serif;
       font-size: 1.15rem;
       font-weight: 700;
-      color: #d4af37;
+      color: var(--gold);
       flex-shrink: 0;
     }
 
     .title {
       font-family: Georgia, serif;
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
     }
 
     .sub {
       font-size: 0.76rem;
-      letter-spacing: 2px;
-      color: #d4af37;
-      margin-top: 2px;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      margin-top: 3px;
+      font-weight: 700;
+    }
+
+    .tag-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(10, 13, 19, 0.82);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     .card {
-      background: #10131a;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .input {
       flex: 1;
       min-width: 240px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #151923;
+      background: rgba(9, 12, 18, 0.9);
       color: #fff;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .input:focus {
       outline: none;
-      border-color: #d4af37;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
     }
 
     .btn {
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 10px 15px;
+      border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #191e29;
+      background: rgba(24, 29, 41, 0.92);
       color: #fff;
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
 
     .btn:hover {
-      border-color: #d4af37;
+      transform: translateY(-1px);
+      border-color: var(--gold);
     }
 
     .btn.gold {
-      background: #d4af37;
+      background: linear-gradient(135deg, #e2c055, #c49b24);
       color: #07080a;
-      border-color: #d4af37;
+      border-color: var(--gold);
     }
 
     .frame-box {
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 12px;
+      border-radius: 18px;
       overflow: hidden;
-      background: #040507;
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: #040508;
+      border: 1.5px solid var(--gold-soft);
+      box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.75),
+        inset 0 0 28px rgba(0, 0, 0, 0.85);
       position: relative;
     }
 
@@ -161,13 +221,13 @@
     .exit-expand-btn {
       display: none;
       position: fixed;
-      top: 14px;
-      left: 14px;
+      top: 16px;
+      left: 16px;
       z-index: 10000;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid #d4af37;
-      background: rgba(16, 19, 26, 0.92);
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--gold);
+      background: rgba(14, 17, 24, 0.94);
       color: #f5f5f7;
       font-size: 0.84rem;
       font-weight: 700;
@@ -191,17 +251,26 @@
       display: none !important;
     }
 
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
     .status-line {
-      margin-top: 10px;
-      font-size: 0.82rem;
-      color: #d4af37;
+      font-size: 0.84rem;
+      color: var(--gold);
+      font-weight: 600;
     }
 
     .hint {
-      margin-top: 6px;
+      margin-top: 8px;
       font-size: 0.8rem;
-      color: #9ca3af;
-      line-height: 1.55;
+      color: var(--muted);
+      line-height: 1.6;
     }
   </style>
 </head>
@@ -220,9 +289,10 @@
         <div id="serverFallback" class="server-fallback">CHR</div>
         <div>
           <div class="title">chryseous</div>
-          <div class="sub">CHRYSEOUS MEDIA STAGE</div>
+          <div class="sub">CHRYSEOUS STAGE</div>
         </div>
       </div>
+      <div class="tag-pill">DISCORD ACTIVITY • THEME EDITION</div>
     </header>
 
     <section class="card">
@@ -231,18 +301,20 @@
           id="ytInput"
           class="input"
           type="text"
-          placeholder="الصق أي رابط يوتيوب (watch, youtu.be, shorts, live) أو رابط mp4 مباشر..."
+          placeholder="الصق رابط يوتيوب أو كود المقطع أو رابط فيديو مباشر (.mp4 / .webm)..."
         />
         <button id="loadBtn" class="btn gold" type="button">تشغيل المقطع</button>
-        <button id="pastePlayBtn" class="btn" type="button">لصق وتشغيل</button>
+        <button id="domainModeBtn" class="btn" type="button">وضع: youtube.com</button>
         <button id="expandBtn" class="btn" type="button">توسيع الشاشة</button>
-        <button id="copyUrlBtn" class="btn" type="button">نسخ رابط المقطع</button>
+        <button id="copyUrlBtn" class="btn" type="button">نسخ الرابط</button>
+        <label class="btn" for="localFileInput">ملف محلي</label>
+        <input id="localFileInput" class="hidden" type="file" accept="video/mp4,video/webm,video/ogg" />
       </div>
 
       <div id="frameBox" class="frame-box">
         <iframe
           id="ytFrame"
-          src="https://www.youtube.com/embed/btgsx2rbRXY?autoplay=1&rel=0&playsinline=1"
+          src="https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=1&rel=0&playsinline=1"
           title="chryseous video player"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
@@ -250,9 +322,12 @@
         <video id="directVideo" class="hidden" controls playsinline></video>
       </div>
 
-      <div id="statusLine" class="status-line">المقطع الحالي: https://www.youtube.com/watch?v=btgsx2rbRXY</div>
+      <div class="footer-row">
+        <div id="statusLine" class="status-line">المقطع الحالي: https://www.youtube.com/watch?v=aqz-KE-bpKQ</div>
+      </div>
+
       <p class="hint">
-        ملاحظة: متصفح Discord Activity قد يمنع فتح الروابط الخارجية مباشرة من زر داخل النشاط؛ استخدم <strong>نسخ رابط المقطع</strong> لنسخه ولصقه في المتصفح أو الشات.
+        إذا ظهر الإطار أسود داخل <strong>Discord Activity</strong> على كل مقاطع يوتيوب، فهذا يعني أن بيئة النشاط في ديسكورد تقيّد تحميل مشغّل يوتيوب الخارجي ما لم يُضاف نطاق يوتيوب في إعدادات التطبيق أو يُشغّل فيديو مباشر/محلي.
       </p>
     </section>
   </div>
@@ -263,16 +338,20 @@
       const serverFallback = document.getElementById("serverFallback");
       const ytInput = document.getElementById("ytInput");
       const loadBtn = document.getElementById("loadBtn");
-      const pastePlayBtn = document.getElementById("pastePlayBtn");
+      const domainModeBtn = document.getElementById("domainModeBtn");
       const expandBtn = document.getElementById("expandBtn");
       const exitExpandBtn = document.getElementById("exitExpandBtn");
       const copyUrlBtn = document.getElementById("copyUrlBtn");
+      const localFileInput = document.getElementById("localFileInput");
       const frameBox = document.getElementById("frameBox");
       const ytFrame = document.getElementById("ytFrame");
       const directVideo = document.getElementById("directVideo");
       const statusLine = document.getElementById("statusLine");
 
-      let currentWatchUrl = "https://www.youtube.com/watch?v=btgsx2rbRXY";
+      let useNoCookie = false;
+      let currentId = "aqz-KE-bpKQ";
+      let currentWatchUrl = "https://www.youtube.com/watch?v=aqz-KE-bpKQ";
+      let localObjectUrl = null;
 
       serverLogo.addEventListener("error", () => {
         serverLogo.style.display = "none";
@@ -290,7 +369,6 @@
       function extractYouTubeId(raw) {
         const text = String(raw || "").trim();
         if (!text) return null;
-
         if (/^[a-zA-Z0-9_-]{11}$/.test(text)) return text;
 
         const urlMatch = text.match(/https?:\/\/[^\s"'<>]+/i);
@@ -320,10 +398,21 @@
         return fallback ? fallback[1] : null;
       }
 
+      function renderYouTubeFrame(id) {
+        currentId = id;
+        currentWatchUrl = `https://www.youtube.com/watch?v=${id}`;
+        const host = useNoCookie ? "https://www.youtube-nocookie.com" : "https://www.youtube.com";
+        directVideo.pause();
+        directVideo.classList.add("hidden");
+        ytFrame.classList.remove("hidden");
+        ytFrame.src = `${host}/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+        statusLine.textContent = `المقطع الحالي: ${currentWatchUrl}`;
+      }
+
       function playMedia(rawInput) {
         const raw = String(rawInput || "").trim();
         if (!raw) {
-          statusLine.textContent = "الصق رابط المقطع أولاً.";
+          statusLine.textContent = "الصق رابط المقطع أو الكود أولاً.";
           return;
         }
 
@@ -334,23 +423,38 @@
           directVideo.src = raw;
           directVideo.play().catch(() => {});
           currentWatchUrl = raw;
-          statusLine.textContent = `ملف الفيديو المباشر: ${currentWatchUrl}`;
+          statusLine.textContent = `ملف الفيديو المباشر: ${raw}`;
           return;
         }
 
         const id = extractYouTubeId(raw);
         if (!id) {
-          statusLine.textContent = "لم يتم التعرف على رابط يوتيوب صحيح — تأكد من نسخ الرابط كاملاً.";
+          statusLine.textContent = "تأكد من لصق رابط يوتيوب صحيح أو كود مكوّن من 11 حرفاً.";
           return;
         }
 
-        directVideo.pause();
-        directVideo.classList.add("hidden");
-        ytFrame.classList.remove("hidden");
-        ytFrame.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
-        currentWatchUrl = `https://www.youtube.com/watch?v=${id}`;
-        statusLine.textContent = `المقطع الحالي: ${currentWatchUrl}`;
+        renderYouTubeFrame(id);
       }
+
+      domainModeBtn.addEventListener("click", () => {
+        useNoCookie = !useNoCookie;
+        domainModeBtn.textContent = useNoCookie ? "وضع: nocookie" : "وضع: youtube.com";
+        if (currentId) renderYouTubeFrame(currentId);
+      });
+
+      localFileInput.addEventListener("change", () => {
+        const file = localFileInput.files && localFileInput.files[0];
+        if (!file) return;
+        if (localObjectUrl) URL.revokeObjectURL(localObjectUrl);
+        localObjectUrl = URL.createObjectURL(file);
+        ytFrame.classList.add("hidden");
+        ytFrame.src = "about:blank";
+        directVideo.classList.remove("hidden");
+        directVideo.src = localObjectUrl;
+        directVideo.play().catch(() => {});
+        currentWatchUrl = file.name;
+        statusLine.textContent = `تشغيل ملف محلي: ${file.name}`;
+      });
 
       copyUrlBtn.addEventListener("click", async () => {
         try {
@@ -369,34 +473,14 @@
           document.execCommand("copy");
           statusLine.textContent = `تم نسخ الرابط: ${currentWatchUrl}`;
         } catch (err) {
-          statusLine.textContent = `انسخ الرابط يدوياً: ${currentWatchUrl}`;
+          statusLine.textContent = `انسخ الرابط: ${currentWatchUrl}`;
         }
         document.body.removeChild(temp);
       });
 
       loadBtn.addEventListener("click", () => playMedia(ytInput.value));
-
       ytInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") playMedia(ytInput.value);
-      });
-
-      ytInput.addEventListener("paste", () => {
-        setTimeout(() => playMedia(ytInput.value), 50);
-      });
-
-      pastePlayBtn.addEventListener("click", async () => {
-        try {
-          if (navigator.clipboard && navigator.clipboard.readText) {
-            const clip = await navigator.clipboard.readText();
-            if (clip) {
-              ytInput.value = clip.trim();
-              playMedia(ytInput.value);
-              return;
-            }
-          }
-        } catch (e) {}
-        ytInput.focus();
-        statusLine.textContent = "الصق الرابط داخل الخانة بـ Ctrl + V وسيعمل مباشرة.";
       });
     })();
   </script>
