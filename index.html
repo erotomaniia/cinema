@@ -14,7 +14,8 @@
     :root {
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.35);
-      --panel: rgba(12, 15, 22, 0.84);
+      --panel: rgba(12, 15, 22, 0.82);
+      --panel-solid: #10141d;
       --border: rgba(255, 255, 255, 0.14);
       --text: #f5f5f7;
       --muted: #b4bccb;
@@ -27,7 +28,7 @@
       padding: 20px;
       background-color: #06070a;
       background-image:
-        linear-gradient(180deg, rgba(6, 7, 10, 0.78) 0%, rgba(6, 7, 10, 0.92) 100%),
+        linear-gradient(180deg, rgba(6, 7, 10, 0.76) 0%, rgba(6, 7, 10, 0.90) 100%),
         url("https://cdn.discordapp.com/banners/1172824710887768084/71f5962ffb086e1f9fa9de9cf9b834e9.webp?size=1024");
       background-size: cover;
       background-position: center;
@@ -47,7 +48,7 @@
       justify-content: space-between;
       gap: 16px;
       background:
-        linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(14, 18, 27, 0.90)),
+        linear-gradient(135deg, rgba(212, 175, 55, 0.10), rgba(14, 18, 27, 0.88)),
         url("https://cdn.discordapp.com/banners/1172824710887768084/71f5962ffb086e1f9fa9de9cf9b834e9.webp?size=1024") center / cover no-repeat;
       border: 1px solid var(--gold-soft);
       border-radius: 22px;
@@ -123,7 +124,7 @@
     .tag-pill {
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(10, 13, 19, 0.84);
+      background: rgba(10, 13, 19, 0.82);
       border: 1px solid var(--gold-soft);
       color: var(--gold);
       font-size: 0.78rem;
@@ -282,7 +283,7 @@
         <img
           id="serverLogo"
           class="server-logo"
-          src="https://cdn.discordapp.com/avatars/1520134233970970725/f241e257fdb540cec81475e4cbe2d200.webp?size=1024"
+          src="https://cdn.discordapp.com/icons/1172824710887768084/deb0d0f2dba8577dce2dc5498f70eb92.webp?size=1024"
           alt="chryseous"
         />
         <div id="serverFallback" class="server-fallback">CHR</div>
@@ -305,7 +306,7 @@
         <button id="loadBtn" class="btn gold" type="button">تشغيل المقطع</button>
         <button id="domainModeBtn" class="btn" type="button">وضع: youtube.com</button>
         <button id="expandBtn" class="btn" type="button">توسيع الشاشة</button>
-        <button id="copyRoomLinkBtn" class="btn" type="button">نسخ رابط للروم</button>
+        <button id="copyUrlBtn" class="btn" type="button">نسخ الرابط</button>
         <label class="btn" for="localFileInput">ملف محلي</label>
         <input id="localFileInput" class="hidden" type="file" accept="video/mp4,video/webm,video/ogg" />
       </div>
@@ -326,7 +327,7 @@
       </div>
 
       <p class="hint">
-        لأن صفحة GitHub Pages ثابتة ولا تربط أجهزة الأعضاء لحظياً ببعضها تلقائياً داخل النشاط، استخدم <strong>نسخ رابط للروم</strong> لإرسال رابط المقطع لخوياك، أو شارك شاشتك في الروم الصوتي حتى يشاهد الكل نفس المقطع معاً.
+        إذا ظهر الإطار أسود داخل <strong>Discord Activity</strong> على كل مقاطع يوتيوب، فهذا يعني أن بيئة النشاط في ديسكورد تقيّد تحميل مشغّل يوتيوب الخارجي ما لم يُضاف نطاق يوتيوب في إعدادات التطبيق أو يُشغّل فيديو مباشر/محلي.
       </p>
     </section>
   </div>
@@ -340,7 +341,7 @@
       const domainModeBtn = document.getElementById("domainModeBtn");
       const expandBtn = document.getElementById("expandBtn");
       const exitExpandBtn = document.getElementById("exitExpandBtn");
-      const copyRoomLinkBtn = document.getElementById("copyRoomLinkBtn");
+      const copyUrlBtn = document.getElementById("copyUrlBtn");
       const localFileInput = document.getElementById("localFileInput");
       const frameBox = document.getElementById("frameBox");
       const ytFrame = document.getElementById("ytFrame");
@@ -397,18 +398,9 @@
         return fallback ? fallback[1] : null;
       }
 
-      function syncUrlParam(id) {
-        try {
-          const url = new URL(window.location.href);
-          url.searchParams.set("v", id);
-          window.history.replaceState({}, "", url.toString());
-        } catch (e) {}
-      }
-
       function renderYouTubeFrame(id) {
         currentId = id;
         currentWatchUrl = `https://www.youtube.com/watch?v=${id}`;
-        syncUrlParam(id);
         const host = useNoCookie ? "https://www.youtube-nocookie.com" : "https://www.youtube.com";
         directVideo.pause();
         directVideo.classList.add("hidden");
@@ -444,36 +436,6 @@
         renderYouTubeFrame(id);
       }
 
-      async function copyText(text) {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(text);
-            return true;
-          }
-        } catch (e) {}
-
-        const temp = document.createElement("input");
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        let ok = false;
-        try {
-          ok = document.execCommand("copy");
-        } catch (err) {}
-        document.body.removeChild(temp);
-        return ok;
-      }
-
-      copyRoomLinkBtn.addEventListener("click", async () => {
-        const shareTarget = currentId
-          ? `${window.location.origin}${window.location.pathname}?v=${currentId}`
-          : currentWatchUrl;
-        const copied = await copyText(shareTarget);
-        statusLine.textContent = copied
-          ? `تم نسخ رابط للروم: ${shareTarget}`
-          : `انسخ الرابط لخوياك: ${shareTarget}`;
-      });
-
       domainModeBtn.addEventListener("click", () => {
         useNoCookie = !useNoCookie;
         domainModeBtn.textContent = useNoCookie ? "وضع: nocookie" : "وضع: youtube.com";
@@ -494,19 +456,32 @@
         statusLine.textContent = `تشغيل ملف محلي: ${file.name}`;
       });
 
+      copyUrlBtn.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(currentWatchUrl);
+            statusLine.textContent = `تم نسخ الرابط: ${currentWatchUrl}`;
+            return;
+          }
+        } catch (e) {}
+
+        const temp = document.createElement("input");
+        temp.value = currentWatchUrl;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          statusLine.textContent = `تم نسخ الرابط: ${currentWatchUrl}`;
+        } catch (err) {
+          statusLine.textContent = `انسخ الرابط: ${currentWatchUrl}`;
+        }
+        document.body.removeChild(temp);
+      });
+
       loadBtn.addEventListener("click", () => playMedia(ytInput.value));
       ytInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") playMedia(ytInput.value);
       });
-
-      try {
-        const initialParams = new URLSearchParams(window.location.search);
-        const initialV = initialParams.get("v");
-        if (initialV && /^[a-zA-Z0-9_-]{11}$/.test(initialV)) {
-          ytInput.value = `https://www.youtube.com/watch?v=${initialV}`;
-          renderYouTubeFrame(initialV);
-        }
-      } catch (e) {}
     })();
   </script>
 </body>
