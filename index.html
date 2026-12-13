@@ -123,7 +123,6 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
     }
@@ -237,13 +236,7 @@
         <button id="loadBtn" class="btn gold" type="button">تشغيل المقطع</button>
         <button id="pastePlayBtn" class="btn" type="button">لصق وتشغيل</button>
         <button id="expandBtn" class="btn" type="button">توسيع الشاشة</button>
-        <a
-          id="externalLink"
-          class="btn"
-          href="https://www.youtube.com/watch?v=btgsx2rbRXY"
-          target="_blank"
-          rel="noopener noreferrer"
-        >فتح على YouTube</a>
+        <button id="copyUrlBtn" class="btn" type="button">نسخ رابط المقطع</button>
       </div>
 
       <div id="frameBox" class="frame-box">
@@ -257,9 +250,9 @@
         <video id="directVideo" class="hidden" controls playsinline></video>
       </div>
 
-      <div id="statusLine" class="status-line">المقطع الحالي: btgsx2rbRXY</div>
+      <div id="statusLine" class="status-line">المقطع الحالي: https://www.youtube.com/watch?v=btgsx2rbRXY</div>
       <p class="hint">
-        ملاحظة: السكربت يستخرج أي رابط يوتيوب تلقائياً ويشغّله؛ أما إذا كان صاحب المقطع نفسه معطّل التضمين (Embedding) أو مقيداً داخل Discord Activity فاستخدم زر <strong>فتح على YouTube</strong>.
+        ملاحظة: متصفح Discord Activity قد يمنع فتح الروابط الخارجية مباشرة من زر داخل النشاط؛ استخدم <strong>نسخ رابط المقطع</strong> لنسخه ولصقه في المتصفح أو الشات.
       </p>
     </section>
   </div>
@@ -273,11 +266,13 @@
       const pastePlayBtn = document.getElementById("pastePlayBtn");
       const expandBtn = document.getElementById("expandBtn");
       const exitExpandBtn = document.getElementById("exitExpandBtn");
+      const copyUrlBtn = document.getElementById("copyUrlBtn");
       const frameBox = document.getElementById("frameBox");
       const ytFrame = document.getElementById("ytFrame");
       const directVideo = document.getElementById("directVideo");
-      const externalLink = document.getElementById("externalLink");
       const statusLine = document.getElementById("statusLine");
+
+      let currentWatchUrl = "https://www.youtube.com/watch?v=btgsx2rbRXY";
 
       serverLogo.addEventListener("error", () => {
         serverLogo.style.display = "none";
@@ -338,8 +333,8 @@
           directVideo.classList.remove("hidden");
           directVideo.src = raw;
           directVideo.play().catch(() => {});
-          externalLink.href = raw;
-          statusLine.textContent = "جاري تشغيل ملف الفيديو المباشر.";
+          currentWatchUrl = raw;
+          statusLine.textContent = `ملف الفيديو المباشر: ${currentWatchUrl}`;
           return;
         }
 
@@ -353,9 +348,31 @@
         directVideo.classList.add("hidden");
         ytFrame.classList.remove("hidden");
         ytFrame.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
-        externalLink.href = `https://www.youtube.com/watch?v=${id}`;
-        statusLine.textContent = `جاري تشغيل المقطع: ${id}`;
+        currentWatchUrl = `https://www.youtube.com/watch?v=${id}`;
+        statusLine.textContent = `المقطع الحالي: ${currentWatchUrl}`;
       }
+
+      copyUrlBtn.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(currentWatchUrl);
+            statusLine.textContent = `تم نسخ الرابط: ${currentWatchUrl}`;
+            return;
+          }
+        } catch (e) {}
+
+        const temp = document.createElement("input");
+        temp.value = currentWatchUrl;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          statusLine.textContent = `تم نسخ الرابط: ${currentWatchUrl}`;
+        } catch (err) {
+          statusLine.textContent = `انسخ الرابط يدوياً: ${currentWatchUrl}`;
+        }
+        document.body.removeChild(temp);
+      });
 
       loadBtn.addEventListener("click", () => playMedia(ytInput.value));
 
