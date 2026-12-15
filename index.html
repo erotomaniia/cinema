@@ -1,506 +1,305 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>chryseous — Stage</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.35);
-      --panel: rgba(12, 15, 22, 0.85);
-      --border: rgba(255, 255, 255, 0.14);
-      --text: #f5f5f7;
-      --muted: #b4bccb;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      color: var(--text);
-      min-height: 100vh;
-      padding: 20px;
-      background-color: #06070a;
-      background-image:
-        linear-gradient(180deg, rgba(6, 7, 10, 0.78) 0%, rgba(6, 7, 10, 0.92) 100%),
-        url("https://cdn.discordapp.com/banners/1172824710887768084/71f5962ffb086e1f9fa9de9cf9b834e9.webp?size=1024");
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-    }
-
-    .wrap {
-      max-width: 1160px;
-      margin: 0 auto;
-    }
-
-    .hero {
-      position: relative;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background:
-        linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(14, 18, 27, 0.90)),
-        url("https://cdn.discordapp.com/banners/1172824710887768084/71f5962ffb086e1f9fa9de9cf9b834e9.webp?size=1024") center / cover no-repeat;
-      border: 1px solid var(--gold-soft);
-      border-radius: 22px;
-      padding: 18px 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(7, 9, 13, 0.88) 0%, rgba(7, 9, 13, 0.65) 55%, rgba(7, 9, 13, 0.88) 100%);
-      pointer-events: none;
-    }
-
-    .hero > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .server-logo {
-      width: 62px;
-      height: 62px;
-      border-radius: 18px;
-      border: 2px solid var(--gold);
-      background: #141822;
-      object-fit: cover;
-      flex-shrink: 0;
-      box-shadow: 0 0 22px rgba(212, 175, 55, 0.28);
-    }
-
-    .title {
-      font-family: Georgia, serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-    }
-
-    .sub {
-      font-size: 0.76rem;
-      letter-spacing: 2.5px;
-      color: var(--gold);
-      margin-top: 3px;
-      font-weight: 700;
-    }
-
-    .role-badge {
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(10, 13, 19, 0.85);
-      border: 1px solid var(--gold-soft);
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .card {
-      background: var(--panel);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
-    }
-
-    .bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-      align-items: center;
-    }
-
-    .input {
-      flex: 1;
-      min-width: 240px;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(9, 12, 18, 0.9);
-      color: #fff;
-      font-size: 0.88rem;
-    }
-
-    .input:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .btn {
-      padding: 10px 15px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(24, 29, 41, 0.92);
-      color: #fff;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn:hover {
-      border-color: var(--gold);
-    }
-
-    .btn.gold {
-      background: linear-gradient(135deg, #e2c055, #c49b24);
-      color: #07080a;
-      border-color: var(--gold);
-    }
-
-    .viewer-audio-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      background: rgba(9, 12, 18, 0.85);
-      border: 1px solid var(--gold-soft);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-    }
-
-    .viewer-audio-box label {
-      font-size: 0.84rem;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .viewer-audio-box input[type="range"] {
-      width: 160px;
-      accent-color: var(--gold);
-      cursor: pointer;
-    }
-
-    .frame-box {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #040508;
-      border: 1.5px solid var(--gold-soft);
-      position: relative;
-    }
-
-    .frame-box.expanded {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      aspect-ratio: auto;
-      border-radius: 0;
-      z-index: 9999;
-      border: 0;
-    }
-
-    .exit-expand-btn {
-      display: none;
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      z-index: 10000;
-      padding: 10px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--gold);
-      background: rgba(14, 17, 24, 0.94);
-      color: #f5f5f7;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .exit-expand-btn.show {
-      display: inline-flex;
-    }
-
-    iframe,
-    video {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-      background: #000;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .status-line {
-      margin-top: 12px;
-      font-size: 0.84rem;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .hint {
-      margin-top: 6px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>chryseous — Stage</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #d4af37;
+    --gold-soft: rgba(212, 175, 55, 0.35);
+    --panel: rgba(12, 15, 22, 0.85);
+    --border: rgba(255, 255, 255, 0.14);
+    --text: #f5f5f7;
+    --muted: #b4bccb;
+  }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px;
+    background-color: #06070a;
+    background-image:
+      linear-gradient(180deg, rgba(6, 7, 10, 0.78) 0%, rgba(6, 7, 10, 0.92) 100%),
+      url("https://cdn.discordapp.com/banners/1172824710887768084/71f5962ffb086e1f9fa9de9cf9b834e9.webp?size=1024");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; }
+  .hero {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 16px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(14, 18, 27, 0.90));
+    border: 1px solid var(--gold-soft);
+    border-radius: 22px; padding: 18px 22px; margin-bottom: 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .server-logo {
+    width: 62px; height: 62px; border-radius: 18px;
+    border: 2px solid var(--gold); background: #141822;
+    object-fit: cover; flex-shrink: 0;
+  }
+  .title { font-family: Georgia, serif; font-size: 1.65rem; font-weight: 700; }
+  .sub { font-size: 0.76rem; letter-spacing: 2.5px; color: var(--gold); margin-top: 3px; font-weight: 700; }
+  .role-badge {
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(10, 13, 19, 0.85);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold); font-size: 0.78rem; font-weight: 700;
+  }
+  .card {
+    background: var(--panel); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 22px;
+    padding: 18px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+  .input {
+    flex: 1; min-width: 240px; padding: 11px 14px;
+    border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(9, 12, 18, 0.9); color: #fff; font-size: 0.88rem;
+  }
+  .input:focus { outline: none; border-color: var(--gold); }
+  .btn {
+    padding: 10px 15px; border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(24, 29, 41, 0.92); color: #fff;
+    font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { border-color: var(--gold); }
+  .btn.gold {
+    background: linear-gradient(135deg, #e2c055, #c49b24);
+    color: #07080a; border-color: var(--gold);
+  }
+  .viewer-audio-box {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    background: rgba(9, 12, 18, 0.85);
+    border: 1px solid var(--gold-soft);
+    border-radius: 14px; padding: 10px 14px; margin-bottom: 14px;
+  }
+  .viewer-audio-box label { font-size: 0.84rem; color: var(--gold); font-weight: 700; }
+  .viewer-audio-box input[type="range"] { width: 160px; accent-color: var(--gold); cursor: pointer; }
+  .frame-box {
+    width: 100%; aspect-ratio: 16 / 9; border-radius: 18px;
+    overflow: hidden; background: #040508;
+    border: 1.5px solid var(--gold-soft); position: relative;
+  }
+  .frame-box.expanded {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    aspect-ratio: auto; border-radius: 0; z-index: 9999; border: 0;
+  }
+  .exit-expand-btn {
+    display: none; position: fixed; top: 16px; left: 16px; z-index: 10000;
+    padding: 10px 16px; border-radius: 14px;
+    border: 1px solid var(--gold);
+    background: rgba(14, 17, 24, 0.94); color: #f5f5f7;
+    font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  }
+  .exit-expand-btn.show { display: inline-flex; }
+  video { width: 100%; height: 100%; display: block; background: #000; }
+  .hidden { display: none !important; }
+  .status-line { margin-top: 12px; font-size: 0.84rem; color: var(--gold); font-weight: 600; }
+  .hint { margin-top: 6px; font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+</style>
 </head>
 <body>
-  <button id="exitExpandBtn" class="exit-expand-btn" type="button">تصغير الشاشة</button>
+<button id="exitExpandBtn" class="exit-expand-btn" type="button">تصغير الشاشة</button>
 
-  <div class="wrap">
-    <header class="hero">
-      <div class="brand">
-        <img
-          id="serverLogo"
-          class="server-logo"
-          src="https://cdn.discordapp.com/icons/1172824710887768084/deb0d0f2dba8577dce2dc5498f70eb92.webp?size=1024"
-          alt="chryseous"
-        />
-        <div>
-          <div class="title">chryseous</div>
-          <div class="sub">CHRYSEOUS STAGE</div>
-        </div>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand">
+      <img id="serverLogo" class="server-logo"
+        src="https://cdn.discordapp.com/icons/1172824710887768084/deb0d0f2dba8577dce2dc5498f70eb92.webp?size=1024"
+        alt="chryseous" />
+      <div>
+        <div class="title">chryseous</div>
+        <div class="sub">CHRYSEOUS STAGE</div>
       </div>
-      <div id="roleBadge" class="role-badge">وضع: المضيف (Host)</div>
-    </header>
+    </div>
+    <div id="roleBadge" class="role-badge">وضع: المضيف (Host)</div>
+  </header>
 
-    <section class="card">
-      <!-- تحكم المضيف فقط -->
-      <div id="hostControls" class="bar">
-        <input
-          id="ytInput"
-          class="input"
-          type="text"
-          placeholder="الصق رابط يوتيوب أو رابط فيديو مباشر (.mp4 / .webm)..."
-        />
-        <button id="loadBtn" class="btn gold" type="button">تشغيل للجميع</button>
-        <button id="copyViewerLinkBtn" class="btn" type="button">نسخ رابط المشاهدين</button>
-        <button id="toggleRoleDemoBtn" class="btn" type="button">معاينة وضع المشاهد</button>
-        <button id="expandBtn" class="btn" type="button">توسيع الشاشة</button>
-      </div>
+  <section class="card">
+    <!-- تحكم المضيف فقط -->
+    <div id="hostControls" class="bar">
+      <input id="videoInput" class="input" type="text"
+        placeholder="الصق رابط فيديو مباشر (.mp4 / .webm)..." />
+      <button id="loadBtn" class="btn gold" type="button">تشغيل للجميع</button>
+      <button id="playPauseBtn" class="btn" type="button">تشغيل / إيقاف</button>
+      <button id="syncBtn" class="btn" type="button">مزامنة الجميع معي</button>
+      <button id="expandBtn" class="btn" type="button">توسيع الشاشة</button>
+    </div>
 
-      <!-- تحكم المشاهد بالصوت فقط (بدون تغيير المقطع) -->
-      <div id="viewerControls" class="viewer-audio-box">
-        <label for="viewerVolume">تحكم الصوت الخاص بك:</label>
-        <input id="viewerVolume" type="range" min="0" max="100" value="80" />
-        <span id="volumeLabel">80%</span>
-        <button id="muteBtn" class="btn" type="button">كتم الصوت</button>
-        <button id="viewerExpandBtn" class="btn" type="button">توسيع الشاشة</button>
-        <button id="backToHostBtn" class="btn hidden" type="button">العودة لوضع المضيف</button>
-      </div>
+    <!-- تحكم المشاهد -->
+    <div id="viewerControls" class="viewer-audio-box">
+      <label for="viewerVolume">تحكم الصوت الخاص بك:</label>
+      <input id="viewerVolume" type="range" min="0" max="100" value="80" />
+      <span id="volumeLabel">80%</span>
+      <button id="muteBtn" class="btn" type="button">كتم الصوت</button>
+      <button id="viewerExpandBtn" class="btn" type="button">توسيع الشاشة</button>
+    </div>
 
-      <div id="frameBox" class="frame-box">
-        <iframe
-          id="ytFrame"
-          src="https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=1&rel=0&playsinline=1"
-          title="chryseous video player"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-        <video id="directVideo" class="hidden" controls playsinline></video>
-      </div>
+    <div id="frameBox" class="frame-box">
+      <video id="player" controls playsinline preload="metadata"></video>
+    </div>
 
-      <div id="statusLine" class="status-line">المقطع الحالي: https://www.youtube.com/watch?v=aqz-KE-bpKQ</div>
-      <p class="hint">
-        المشاهد لا يملك صلاحية تغيير المقطع، ويمكنه فقط تقليل الصوت أو كتمه من عنده. وللمزامنة الحقيقية عبر الإنترنت بين الأجهزة المختلفة، اربط قاعدة بيانات <strong>Firebase Realtime Database</strong> في إعدادات السكربت بالأسفل.
-      </p>
-    </section>
-  </div>
+    <div id="statusLine" class="status-line">في انتظار اختيار الفيلم من المضيف...</div>
+    <p class="hint">
+      ضع رابط الفيديو المباشر (.mp4 / .webm) في الأعلى واضغط "تشغيل للجميع".
+      يجب أن يكون الرابط HTTPS عاماً (GitHub Pages / Cloudflare R2 / Supabase Storage).
+    </p>
+  </section>
+</div>
 
-  <script>
-    (function () {
-      // ضع رابط قاعدة بيانات Firebase Realtime Database هنا لتفعيل البث اللحظي بين الأجهزة
-      // مثال: "https://your-project-default-rtdb.firebaseio.com"
-      const FIREBASE_DB_URL = "";
+<script>
+(function () {
+  // ========== إعدادات Firebase ==========
+  const FIREBASE_DB_URL = "https://ضع-مشروعك-هنا-default-rtdb.firebaseio.com";
+  const ROOM_KEY = "chryseous_stage";
 
-      const params = new URLSearchParams(window.location.search);
-      const isViewerParam = params.get("role") === "viewer" || window.location.hash === "#viewer";
-      let isHost = !isViewerParam;
+  const params = new URLSearchParams(window.location.search);
+  const isHost = !(params.get("role") === "viewer" || window.location.hash === "#viewer");
 
-      const roleBadge = document.getElementById("roleBadge");
-      const hostControls = document.getElementById("hostControls");
-      const viewerControls = document.getElementById("viewerControls");
-      const backToHostBtn = document.getElementById("backToHostBtn");
-      const toggleRoleDemoBtn = document.getElementById("toggleRoleDemoBtn");
+  const roleBadge = document.getElementById("roleBadge");
+  const hostControls = document.getElementById("hostControls");
+  const videoInput = document.getElementById("videoInput");
+  const loadBtn = document.getElementById("loadBtn");
+  const playPauseBtn = document.getElementById("playPauseBtn");
+  const syncBtn = document.getElementById("syncBtn");
+  const expandBtn = document.getElementById("expandBtn");
+  const viewerExpandBtn = document.getElementById("viewerExpandBtn");
+  const exitExpandBtn = document.getElementById("exitExpandBtn");
+  const frameBox = document.getElementById("frameBox");
+  const player = document.getElementById("player");
+  const viewerVolume = document.getElementById("viewerVolume");
+  const volumeLabel = document.getElementById("volumeLabel");
+  const muteBtn = document.getElementById("muteBtn");
+  const statusLine = document.getElementById("statusLine");
 
-      const ytInput = document.getElementById("ytInput");
-      const loadBtn = document.getElementById("loadBtn");
-      const copyViewerLinkBtn = document.getElementById("copyViewerLinkBtn");
-      const expandBtn = document.getElementById("expandBtn");
-      const viewerExpandBtn = document.getElementById("viewerExpandBtn");
-      const exitExpandBtn = document.getElementById("exitExpandBtn");
-      const frameBox = document.getElementById("frameBox");
-      const ytFrame = document.getElementById("ytFrame");
-      const directVideo = document.getElementById("directVideo");
-      const viewerVolume = document.getElementById("viewerVolume");
-      const volumeLabel = document.getElementById("volumeLabel");
-      const muteBtn = document.getElementById("muteBtn");
-      const statusLine = document.getElementById("statusLine");
+  let currentUrl = "";
+  let isMuted = false;
+  let lastState = { url: "", playing: false, time: 0, updatedAt: 0 };
 
-      let currentMedia = { type: "youtube", value: "aqz-KE-bpKQ" };
-      let isMuted = false;
+  roleBadge.textContent = isHost ? "وضع: المضيف (Host)" : "وضع: مشاهد (Viewer)";
+  hostControls.classList.toggle("hidden", !isHost);
 
-      function applyRoleUI() {
-        roleBadge.textContent = isHost ? "وضع: المضيف (Host)" : "وضع: مشاهد (صوت فقط)";
-        hostControls.classList.toggle("hidden", !isHost);
-        if (!isViewerParam) {
-          backToHostBtn.classList.toggle("hidden", isHost);
-        }
-      }
+  // ========== الصوت ==========
+  function applyAudioLevel() {
+    const vol = isMuted ? 0 : Number(viewerVolume.value) / 100;
+    player.volume = Math.max(0, Math.min(1, vol));
+    player.muted = isMuted || vol === 0;
+    volumeLabel.textContent = isMuted ? "مكتوم" : `${viewerVolume.value}%`;
+    muteBtn.textContent = isMuted ? "إلغاء الكتم" : "كتم الصوت";
+  }
+  viewerVolume.addEventListener("input", () => { isMuted = false; applyAudioLevel(); });
+  muteBtn.addEventListener("click", () => { isMuted = !isMuted; applyAudioLevel(); });
 
-      toggleRoleDemoBtn.addEventListener("click", () => {
-        isHost = false;
-        applyRoleUI();
+  // ========== توسيع الشاشة ==========
+  function setExpanded(flag) {
+    frameBox.classList.toggle("expanded", flag);
+    exitExpandBtn.classList.toggle("show", flag);
+  }
+  expandBtn.addEventListener("click", () => setExpanded(true));
+  viewerExpandBtn.addEventListener("click", () => setExpanded(true));
+  exitExpandBtn.addEventListener("click", () => setExpanded(false));
+
+  // ========== Firebase helpers ==========
+  async function publishState() {
+    if (!FIREBASE_DB_URL || !isHost) return;
+    try {
+      await fetch(`${FIREBASE_DB_URL.replace(/\/$/, "")}/${ROOM_KEY}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url: currentUrl,
+          playing: !player.paused,
+          time: player.currentTime || 0,
+          updatedAt: Date.now()
+        })
       });
+    } catch (e) {}
+  }
 
-      backToHostBtn.addEventListener("click", () => {
-        isHost = true;
-        applyRoleUI();
-      });
+  async function fetchState() {
+    if (!FIREBASE_DB_URL) return null;
+    try {
+      const res = await fetch(`${FIREBASE_DB_URL.replace(/\/$/, "")}/${ROOM_KEY}.json`);
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
+  }
 
-      function setExpanded(flag) {
-        frameBox.classList.toggle("expanded", flag);
-        exitExpandBtn.classList.toggle("show", flag);
+  async function applyRemoteState(state) {
+    if (!state || !state.url) return;
+
+    if (state.url !== currentUrl) {
+      currentUrl = state.url;
+      player.src = state.url;
+      await player.load();
+      statusLine.textContent = `الفيلم الحالي: ${currentUrl}`;
+    }
+
+    // مزامنة الوقت
+    const targetTime = state.time + (state.playing ? (Date.now() - state.updatedAt) / 1000 : 0);
+    if (Math.abs(player.currentTime - targetTime) > 1.5) {
+      try { player.currentTime = targetTime; } catch (e) {}
+    }
+
+    if (state.playing && player.paused) {
+      player.play().catch(() => {});
+    } else if (!state.playing && !player.paused) {
+      player.pause();
+    }
+  }
+
+  // المضيف: يرسل الحالة عند أي تغيير
+  if (isHost) {
+    loadBtn.addEventListener("click", async () => {
+      const url = videoInput.value.trim();
+      if (!url) return;
+      currentUrl = url;
+      player.src = url;
+      await player.load();
+      try { await player.play(); } catch (e) {}
+      statusLine.textContent = `الفيلم الحالي: ${url}`;
+      publishState();
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      if (player.paused) player.play().catch(() => {});
+      else player.pause();
+      publishState();
+    });
+
+    syncBtn.addEventListener("click", () => {
+      publishState();
+      statusLine.textContent = "تمت مزامنة الجميع مع وقتك الحالي.";
+    });
+
+    player.addEventListener("play", publishState);
+    player.addEventListener("pause", publishState);
+    player.addEventListener("seeked", publishState);
+  }
+
+  // المشاهد: يستطلع الحالة كل ثانية
+  if (!isHost && FIREBASE_DB_URL) {
+    setInterval(async () => {
+      const state = await fetchState();
+      if (state && (state.updatedAt !== lastState.updatedAt || state.url !== lastState.url)) {
+        lastState = state;
+        applyRemoteState(state);
+      } else if (state) {
+        // مزامنة الوقت المستمرة
+        applyRemoteState(state);
       }
+    }, 1000);
+  }
 
-      expandBtn.addEventListener("click", () => setExpanded(true));
-      viewerExpandBtn.addEventListener("click", () => setExpanded(true));
-      exitExpandBtn.addEventListener("click", () => setExpanded(false));
-
-      function extractYouTubeId(raw) {
-        const text = String(raw || "").trim();
-        if (!text) return null;
-        if (/^[a-zA-Z0-9_-]{11}$/.test(text)) return text;
-        const m = text.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/|\/live\/|\/v\/)([a-zA-Z0-9_-]{11})/);
-        return m ? m[1] : null;
-      }
-
-      function applyAudioLevel() {
-        const vol = isMuted ? 0 : Number(viewerVolume.value) / 100;
-        directVideo.volume = Math.max(0, Math.min(1, vol));
-        directVideo.muted = isMuted || vol === 0;
-        volumeLabel.textContent = isMuted ? "مكتوم" : `${viewerVolume.value}%`;
-        muteBtn.textContent = isMuted ? "إلغاء الكتم" : "كتم الصوت";
-      }
-
-      viewerVolume.addEventListener("input", () => {
-        isMuted = false;
-        applyAudioLevel();
-      });
-
-      muteBtn.addEventListener("click", () => {
-        isMuted = !isMuted;
-        applyAudioLevel();
-      });
-
-      function renderMedia(media) {
-        if (!media || !media.value) return;
-        currentMedia = media;
-
-        if (media.type === "direct") {
-          ytFrame.classList.add("hidden");
-          ytFrame.src = "about:blank";
-          directVideo.classList.remove("hidden");
-          directVideo.src = media.value;
-          applyAudioLevel();
-          directVideo.play().catch(() => {});
-          statusLine.textContent = `المقطع الحالي (مباشر): ${media.value}`;
-          return;
-        }
-
-        directVideo.pause();
-        directVideo.classList.add("hidden");
-        ytFrame.classList.remove("hidden");
-        ytFrame.src = `https://www.youtube.com/embed/${media.value}?autoplay=1&rel=0&playsinline=1`;
-        statusLine.textContent = `المقطع الحالي: https://www.youtube.com/watch?v=${media.value}`;
-      }
-
-      async function publishToFirebase(media) {
-        if (!FIREBASE_DB_URL) return;
-        try {
-          await fetch(`${FIREBASE_DB_URL.replace(/\/$/, "")}/chryseous_stage.json`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ...media, updatedAt: Date.now() })
-          });
-        } catch (e) {}
-      }
-
-      async function pollFirebase() {
-        if (!FIREBASE_DB_URL || isHost) return;
-        try {
-          const res = await fetch(`${FIREBASE_DB_URL.replace(/\/$/, "")}/chryseous_stage.json`);
-          if (!res.ok) return;
-          const data = await res.json();
-          if (data && data.value && (data.value !== currentMedia.value || data.type !== currentMedia.type)) {
-            renderMedia({ type: data.type, value: data.value });
-          }
-        } catch (e) {}
-      }
-
-      function handleHostPlay() {
-        if (!isHost) return;
-        const raw = String(ytInput.value || "").trim();
-        if (!raw) return;
-
-        if (/^https?:\/\/.+\.(mp4|webm|ogg)(\?.*)?$/i.test(raw)) {
-          const media = { type: "direct", value: raw };
-          renderMedia(media);
-          publishToFirebase(media);
-          return;
-        }
-
-        const id = extractYouTubeId(raw);
-        if (!id) {
-          statusLine.textContent = "تأكد من لصق رابط يوتيوب صحيح أو كود مكوّن من 11 حرفاً.";
-          return;
-        }
-
-        const media = { type: "youtube", value: id };
-        renderMedia(media);
-        publishToFirebase(media);
-      }
-
-      loadBtn.addEventListener("click", handleHostPlay);
-      ytInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") handleHostPlay();
-      });
-
-      copyViewerLinkBtn.addEventListener("click", async () => {
-        const viewerUrl = `${window.location.origin}${window.location.pathname}?role=viewer`;
-        try {
-          await navigator.clipboard.writeText(viewerUrl);
-          statusLine.textContent = `تم نسخ رابط المشاهدين: ${viewerUrl}`;
-        } catch (e) {
-          statusLine.textContent = `انسخ رابط المشاهدين: ${viewerUrl}`;
-        }
-      });
-
-      applyRoleUI();
-      applyAudioLevel();
-      if (FIREBASE_DB_URL && !isHost) {
-        pollFirebase();
-        setInterval(pollFirebase, 2500);
-      }
-    })();
-  </script>
+  applyAudioLevel();
+})();
+</script>
 </body>
 </html>
